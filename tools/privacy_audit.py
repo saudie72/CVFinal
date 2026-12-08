@@ -56,6 +56,14 @@ except ModuleNotFoundError:  # Python < 3.11
 # --------------------------------------------------------------------------- config
 OPENCV_PATH = "vendor/opencv/4.13.0/opencv.js"
 OPENCV_SHA256 = "63366510248adf3a7eddf3e793dd825404efb7df3749f4d6f8557c7fa4ca8aa0"  # docs/build-plan.md
+# Tesseract OCR (tesseract.js-core 7.0.0 @ acffef2, tessdata_fast @ 8741641; both Apache-2.0).
+# Reviewed 2026-12-08: no network hosts in the core (no http(s) URLs); the model is data, not code.
+OTHER_PINS = {
+    "vendor/tesseract/7.0.0/tesseract-core-lstm.wasm.js": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680",
+    "vendor/tesseract/7.0.0/eng.traineddata": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+    "vendor/tesseract/7.0.0/LICENSE-tesseract.js-core.txt": "c6596eb7be8581c18be736c846fb9173b69eccf6ef94c5135893ec56bd92ba08",
+    "vendor/tesseract/7.0.0/LICENSE-tessdata_fast.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+}
 
 APP_TOP_FILES = {"index.html", "how-it-works.html", "resources.html", "inspector.worker.js", "netlify.toml"}
 APP_DIRS = ("js", "css", "demo-erp", "samples")
@@ -498,8 +506,16 @@ def check_vendor(root):
     # Anything else under vendor/ is unreviewed third-party code
     for q in walk(root, os.path.join(root, "vendor")):
         r = rel(root, q)
-        if r != OPENCV_PATH:
-            warn("extra file under vendor/ (not hash-pinned)", r, 0, "review and pin, or remove")
+        if r == OPENCV_PATH:
+            continue
+        if r in OTHER_PINS:
+            h2 = hashlib.sha256(open(q, "rb").read()).hexdigest()
+            if h2 != OTHER_PINS[r]:
+                finding("vendored file hash differs from its pin", r, 0, f"{h2[:12]}... (expected {OTHER_PINS[r][:12]}...)")
+            else:
+                info("vendored file sha256 matches its pin", r, 0, h2[:16] + "...")
+            continue
+        warn("extra file under vendor/ (not hash-pinned)", r, 0, "review and pin, or remove")
 
 
 def check_scripts_are_local(root, app_files):

@@ -1,6 +1,6 @@
 {
   "tool": "ERP Visual Regression Inspector",
-  "exportedAt": "2026-11-22T18:21:55.630Z",
+  "exportedAt": "2026-12-08T14:56:09.553Z",
   "runs": [
     {
       "tool": "ERP Visual Regression Inspector",
@@ -56,9 +56,9 @@
         "signedOffAt": null,
         "baselinePromoted": false
       },
-      "createdAt": "2026-11-22T18:21:54.531Z",
-      "compareMs": 542.8,
-      "reviewMs": 1159,
+      "createdAt": "2026-12-08T14:56:08.236Z",
+      "compareMs": 962.6,
+      "reviewMs": 1502,
       "disclaimer": "Visual check only — not a replacement for functional or security testing."
     }
   ]

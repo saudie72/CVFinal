@@ -4,6 +4,7 @@
 //   const insp = createInspector({ onStatus: s => pill.update(s) });
 //   await insp.ready;                                   // resolves with the worker's ready info
 //   const r = await insp.compare(baseImageData, candImageData, zones, settings, { onProgress });
+//   const p = await insp.rectify(photoImageData, { target: {w, h} });  // phone photo -> straight screenshot
 //   const { bytes, probe } = await insp.heap();   // heap size + 64 KiB malloc probe address
 //   insp.restart();
 //
@@ -118,11 +119,12 @@ export function createInspector({
           }
           break;
         case 'result':
+        case 'rectified':
         case 'error': {
           if (!current || m.id !== current.id) break;
           const job = current; current = null;
           clearTimeout(job.timer);
-          if (m.type === 'result') {
+          if (m.type === 'result' || m.type === 'rectified') {
             const { type, id, ...result } = m;
             job.resolve(result);
           } else {
@@ -215,6 +217,21 @@ export function createInspector({
     });
   }
 
+  // Phone photo of a screen: find its 4 corners and (unless detectOnly) warp it straight.
+  // Resolves {screen:{corners, method, cover, candidates, width, height}, corners, image?}.
+  function rectify(img, { corners = null, target = null, detectOnly = false, flatField = true } = {}) {
+    let p;
+    try { p = asRGBA(img, 'photo', true); } catch (e) { return Promise.reject(e); }
+    if (p.w * p.h > maxPixels) return Promise.reject(new RangeError(`Photo is ${(p.w * p.h / 1e6).toFixed(1)} MP; the limit is ${(maxPixels / 1e6).toFixed(0)} MP.`));
+    const id = nextId++;
+    const msg = { type: 'rectify', id, img: p, corners, target, detectOnly, flatField };
+    return new Promise((resolve, reject) => {
+      if (!worker && lastStatus?.state === 'error') { reject(new Error(lastStatus.message || 'Inspector is not running')); return; }
+      queue.push({ id, msg, transfer: [p.buf], resolve, reject, onProgress: null, timer: null });
+      pump();
+    });
+  }
+
   // Always asks the CURRENT worker: if a restart happens while waiting, wait for the new one's ready.
   // (The worker also queues 'heap' until it is ready, so an early request never reads 0.)
   async function heap() {
@@ -251,6 +268,7 @@ export function createInspector({
     get ready() { return readyPromise; },
     get status() { return lastStatus; },
     compare,
+    rectify,
     heap,
     restart,
     terminate,

@@ -11,12 +11,16 @@
  *   {type:'compare', id, base:{w,h,buf}, cand:{w,h,buf}, zones:[{x,y,w,h,label}], settings:{...}}
  *       base.buf / cand.buf are ArrayBuffers of RGBA bytes (w*h*4), sent in the transfer list.
  *   {type:'heap', id}                       ask for the current Wasm heap size
+ *   {type:'rectify', id, img:{w,h,buf}, corners?, target?:{w,h}, detectOnly?}
+ *       a phone photo of a screen: find the screen's 4 corners (js/cv/rectify.js) and, unless
+ *       detectOnly, warp it straight to target (or its natural size) with the lighting evened out
  * worker -> page
  *   {type:'ready', ms, info:{...}}          runtime initialised, pipeline present
  *   {type:'fatal', stage, message}          loading failed; the worker cannot do any work
  *   {type:'progress', id, step}             'Received', then the pipeline's steps, then 'Packing'
  *   {type:'result', id, ...result, workerMs, heapBytes}   image buffers are transferred back
  *   {type:'error', id, message, heapBytes}  this job failed; the worker is still usable
+ *   {type:'rectified', id, screen:{corners,method,cover,...}, image?:{width,height,data}}  (data transferred)
  *   {type:'heap', id?, bytes, probe, after?} cv.HEAPU8.length + 64 KiB malloc probe address (after every job, and on request; queued until ready)
  *
  * Sources: knowledge/wasm-expert/docs/04-web-workers.md, 02-memory.md;
@@ -25,7 +29,7 @@
 'use strict';
 
 var OPENCV_URL = 'vendor/opencv/4.13.0/opencv.js';
-var CV_FILES = ['js/cv/align.js', 'js/cv/ssim.js', 'js/cv/heatmap.js', 'js/cv/pipeline.js'];
+var CV_FILES = ['js/cv/align.js', 'js/cv/ssim.js', 'js/cv/heatmap.js', 'js/cv/elements.js', 'js/cv/rectify.js', 'js/cv/pipeline.js'];
 
 var state = { cv: null, fatal: null, readyStyle: null, tImportStart: 0, tImportEnd: 0 };
 var pending = []; // compare/heap messages that arrive before the runtime is ready
@@ -48,7 +52,7 @@ function failFatal(stage, e) {
   post({ type: 'fatal', stage: stage, message: state.fatal.message, stack: stack });
   // Answer anything that was waiting, so no caller hangs on a dead worker.
   pending.splice(0).forEach(function (m) {
-    if (m.type === 'compare') post({ type: 'error', id: m.id, message: 'OpenCV failed to load: ' + state.fatal.message });
+    if (m.type === 'compare' || m.type === 'rectify') post({ type: 'error', id: m.id, message: 'OpenCV failed to load: ' + state.fatal.message });
   });
 }
 
@@ -219,9 +223,37 @@ function runCompare(m) {
   }
 }
 
+function runRectify(m) {
+  var cv = state.cv, T = self.ErpCV.track();
+  try {
+    var img = toImage(m.img, 'img');
+    var src = T(new cv.Mat(img.height, img.width, cv.CV_8UC4));
+    src.data.set(img.data);
+    var screen = self.ErpCV.findScreen(cv, src);
+    var corners = (m.corners && m.corners.length === 4) ? m.corners : screen.corners;
+    var out = { type: 'rectified', id: m.id, screen: screen, corners: corners };
+    var transfer = [];
+    if (!m.detectOnly) {
+      var size = (m.target && m.target.w > 0 && m.target.h > 0) ? { width: m.target.w, height: m.target.h } : self.ErpCV.quadSize(corners);
+      var res = self.ErpCV.rectify(cv, src, corners, size.width, size.height, { flatField: m.flatField !== false });
+      out.image = packImage(res, transfer);
+    }
+    post(out, transfer);
+  } catch (e) {
+    post({ type: 'error', id: m.id, message: errText(e), heapBytes: heapBytes() });
+  } finally {
+    T.free();
+    post({ type: 'heap', after: m.id, bytes: heapBytes(), probe: heapProbe() });
+  }
+}
+
 function handle(m) {
   if (!m || typeof m !== 'object') return;
-  if (m.type === 'compare') {
+  if (m.type === 'rectify') {
+    if (state.fatal) { post({ type: 'error', id: m.id, message: 'OpenCV failed to load: ' + state.fatal.message }); return; }
+    if (!state.cv) { pending.push(m); return; }
+    runRectify(m);
+  } else if (m.type === 'compare') {
     if (state.fatal) { post({ type: 'error', id: m.id, message: 'OpenCV failed to load: ' + state.fatal.message }); return; }
     if (!state.cv) { pending.push(m); return; }
     runCompare(m);

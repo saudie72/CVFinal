@@ -1,10 +1,10 @@
 {
- "date": "2026-11-22T18:25:02.403Z",
- "chromium": "157.0.8103.78",
+ "date": "2026-12-08T15:00:12.862Z",
+ "chromium": "158.0.8127.88",
  "node": "v22.23.5",
- "seconds": 204,
- "passed": 229,
- "failed": 2,
+ "seconds": 269,
+ "passed": 231,
+ "failed": 0,
  "results": [
   {
    "id": "1.0",
@@ -239,7 +239,7 @@
      "runs": 0,
      "settings": 2
     },
-    "library": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 22 Nov 2026, 18:21 No results yet. C"
+    "library": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 8 Dec 2026, 09:55 No results yet. Co"
    }
   },
   {
@@ -307,7 +307,7 @@
    "id": "3.3",
    "name": "library lists the page after reload",
    "ok": true,
-   "evidence": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 22 Nov 2026, 18:"
+   "evidence": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 8 Dec 2026, 09:5"
   },
   {
    "id": "3.4",
@@ -315,7 +315,7 @@
    "ok": true,
    "evidence": {
     "rows": 1,
-    "text": "22 Nov 2026, 18:21 FAIL 2 VR-TL-01Not signed off View Delete"
+    "text": "8 Dec 2026, 09:56 FAIL 2 VR-TL-01Not signed off View Delete"
    }
   },
   {
@@ -458,14 +458,17 @@
   },
   {
    "id": "5.1",
-   "name": "after \"ready\": only the sample PNG fetches the user triggered (walkthrough + 3 x Compare); nothing else",
+   "name": "after \"ready\": only the sample PNG fetches the user triggered (walkthrough + 3 x Compare) and the one-time OCR worker load; nothing else",
    "ok": true,
    "evidence": {
-    "initialLoadRequests": 20,
+    "initialLoadRequests": 25,
     "afterReady": [
      "/samples/tl-timesheet_before.png",
      "/samples/tl-timesheet_after.png",
-     "blob:/69c8da6c-1f73-4a62-979b-755f8fdad800"
+     "blob:/8f5e7b2d-838b-43b4-bc9f-756ca8c7754e",
+     "/ocr.worker.js",
+     "/vendor/tesseract/7.0.0/tesseract-core-lstm.wasm.js",
+     "/vendor/tesseract/7.0.0/eng.traineddata"
     ]
    }
   },
@@ -492,6 +495,9 @@
     "/js/report.js",
     "/js/hints.js",
     "/js/plain.js",
+    "/js/extras.js",
+    "/js/photo-ui.js",
+    "/js/ocr-client.js",
     "/inspector.worker.js",
     "/vendor/opencv/4.13.0/opencv.js",
     "/samples/manifest.json",
@@ -499,6 +505,8 @@
     "/js/cv/align.js",
     "/js/cv/ssim.js",
     "/js/cv/heatmap.js",
+    "/js/cv/elements.js",
+    "/js/cv/rectify.js",
     "/js/cv/pipeline.js"
    ]
   },
@@ -532,7 +540,7 @@
    "name": "offline compare made no new network request (a blob: URL for the thumbnail is in-memory, not network)",
    "ok": true,
    "evidence": [
-    "blob:http://localhost:8107/877a3429-17cd-44f6-a354-0b0a516e4677"
+    "blob:http://localhost:8107/f768826d-ed39-4a8c-bb0a-1caba71591a5"
    ]
   },
   {
@@ -541,7 +549,7 @@
    "ok": true,
    "evidence": {
     "errState": "error-compare",
-    "errT": "That file isn't a PNG image. Capture a full-page PNG (Chrome DevTools, Capture full size screenshot) and try again."
+    "errT": "That file isn't an image. Use a full-page PNG screenshot (Chrome DevTools, Capture full size screenshot) or a phone photo of the screen."
    }
   },
   {
@@ -554,7 +562,7 @@
      "h1": "Timesheet (Time & Labor)",
      "tables": 3,
      "canvases": 3,
-     "text": 573
+     "text": 572
     },
     "vis": {
      "reportDisplay": "block",
@@ -562,9 +570,9 @@
      "headerDisplay": "none",
      "mainDisplay": "none"
     },
-    "pdfBytes": 139155,
+    "pdfBytes": 139596,
     "pdfPages": 2,
-    "pdfTextHead": "Timesheet (Time & Labor) FAIL · 22 Nov 2026, 18:22 Test case ID Ticket / change ID PeopleSoft version or update image Business unit Role Environment Tester Reviewer Sign-off Not signed off Boxes view "
+    "pdfTextHead": "Timesheet (Time & Labor) FAIL · 8 Dec 2026, 09:56 Test case ID Ticket / change ID PeopleSoft version or update image Business unit Role Environment Tester Reviewer Sign-off Not signed off Boxes view C"
    }
   },
   {
@@ -577,7 +585,7 @@
      "h1": "Timesheet (Time & Labor)",
      "tables": 3,
      "canvases": 3,
-     "text": 573
+     "text": 572
     },
     "vis": {
      "reportDisplay": "block",
@@ -592,7 +600,7 @@
    "name": "page.pdf() produces a non-empty PDF whose text contains the report headings",
    "ok": true,
    "evidence": {
-    "bytes": 139155,
+    "bytes": 139596,
     "hasChangesHeading": true,
     "hasDisclaimer": true
    }
@@ -610,38 +618,38 @@
    "evidence": {
     "runs": [
      {
-      "ms": 468,
-      "maxGap": 33,
-      "gaps": 27,
+      "ms": 1222,
+      "maxGap": 67,
+      "gaps": 61,
       "longtasks": []
      },
      {
-      "ms": 531,
-      "maxGap": 33,
-      "gaps": 31,
+      "ms": 1067,
+      "maxGap": 50,
+      "gaps": 57,
       "longtasks": []
      },
      {
-      "ms": 922,
-      "maxGap": 33,
-      "gaps": 52,
+      "ms": 1239,
+      "maxGap": 67,
+      "gaps": 61,
       "longtasks": []
      },
      {
-      "ms": 829,
-      "maxGap": 33,
-      "gaps": 47,
-      "longtasks": []
-     },
-     {
-      "ms": 840,
-      "maxGap": 33,
+      "ms": 1024,
+      "maxGap": 50,
       "gaps": 50,
+      "longtasks": []
+     },
+     {
+      "ms": 1100,
+      "maxGap": 83,
+      "gaps": 52,
       "longtasks": []
      }
     ],
     "loadSample": {
-     "maxGap": 33,
+     "maxGap": 67,
      "longtasks": []
     }
    }
@@ -651,7 +659,7 @@
    "name": "main thread stays responsive during Compare: max requestAnimationFrame gap < 100 ms over 5 compares",
    "ok": true,
    "evidence": {
-    "maxGapMs": 33
+    "maxGapMs": 83
    }
   },
   {
@@ -772,7 +780,7 @@
      "polite",
      "sr-only"
     ],
-    "liveRegions": 12
+    "liveRegions": 13
    }
   },
   {
@@ -878,7 +886,7 @@
    "id": "9.11",
    "name": "keyboard-only sign-off completes (\"Signed off by QA\"; primary action was \"signoff\")",
    "ok": true,
-   "evidence": "Signed off by QAQA on 22 Nov 2026, 18:22."
+   "evidence": "Signed off by QAQA on 8 Dec 2026, 09:57."
   },
   {
    "id": "9.12",
@@ -1051,7 +1059,7 @@
    "id": "11.4e",
    "name": "after sign off, Promote is enabled (and is now the primary button) and the signed-off line shows",
    "ok": true,
-   "evidence": "Signed off by QA on 22 Nov 2026, 18:22."
+   "evidence": "Signed off by QA on 8 Dec 2026, 09:57."
   },
   {
    "id": "11.6a",
@@ -1137,14 +1145,14 @@
     "vis": [
      {
       "t": "How it works",
-      "x": 116,
-      "w": 126,
+      "x": 23,
+      "w": 114,
       "inView": true
      },
      {
       "t": "Resources",
-      "x": 244,
-      "w": 108,
+      "x": 140,
+      "w": 97,
       "inView": true
      }
     ],
@@ -1158,9 +1166,9 @@
    "name": "Resources: all local links resolve (200); every external link has rel=noopener",
    "ok": true,
    "evidence": {
-    "total": 56,
-    "local": 17,
-    "external": 39,
+    "total": 60,
+    "local": 18,
+    "external": 42,
     "badLocal": [],
     "externalWithoutNoopener": []
    }
@@ -1455,7 +1463,7 @@
     "box2": {
      "pt": {
       "x": 93.72092331625183,
-      "y": 483.4024466965593,
+      "y": 483.3555716965593,
       "vw": 1366,
       "vh": 900
      },
@@ -1529,7 +1537,7 @@
    "name": "result status line, plain stat labels and progress steps",
    "ok": true,
    "evidence": {
-    "len": 3709,
+    "len": 4436,
     "region": [],
     "saveRun": [],
     "candidate": [],
@@ -1573,7 +1581,7 @@
    "name": "card has decision help (each choice explained), the \"Not sure? Choose Regression\" rule always visible, Details collapsed, labelled crops",
    "ok": true,
    "evidence": {
-    "text": "1 Change 1 of 2 · middle left of the page · large block Show on screenshot Outlined in red on the screenshot, badge 1. BEFORE AFTER What this probably is: Something above this area changed and pushed the content below it. This block is the knock-on effect, not the cause. What to check: Look at the top edge of the outline for the first real change, such as a moved toolbar or a removed field. This is a guess from the shape. You decide. Cause rules are from the PeopleSoft developer role. Your decision for change 1 Is this change OK? Compare it with your change ticket. Expected This change was supposed to happen. It is part of the patch or upgrade. Regression This change is a defect. Log it. The",
+    "text": "1 Change 1 of 2 · middle left of the page · large block Show on screenshot Outlined in red on the screenshot, badge 1. Text: reading the words in this area… BEFORE AFTER What this probably is: Something above this area changed and pushed the content below it. This block is the knock-on effect, not the cause. What to check: Look at the top edge of the outline for the first real change, such as a moved toolbar or a removed field. This is a guess from the shape. You decide. Cause rules are from the PeopleSoft developer role. Your decision for change 1 Is this change OK? Compare it with your change ticket. Expected This change was supposed to happen. It is part of the patch or upgrade. Regressio",
     "legend": "Your decision for change 1",
     "choices": [
      "Expected This change was supposed to happen. It is part of the patch or upgrade.",
@@ -1614,7 +1622,7 @@
      "Sign-off",
      "Actions"
     ],
-    "row": "22 Nov 2026, 18:23 FAIL 2 VR-TL-01 Not signed off View Delete",
+    "row": "8 Dec 2026, 09:58 FAIL 2 VR-TL-01 Not signed off View Delete",
     "nav": [
      "Getting started",
      "My pages",
@@ -1670,7 +1678,7 @@
      "w": 1366,
      "h": 900,
      "distinct": 57,
-     "cap": "Before: Time & Labor – Timesheet (a fictional demo page)",
+     "cap": "Before: Time & Labor – Timesheet (demo page)",
      "shown": true
     }
    }
@@ -1930,7 +1938,18 @@
    "ok": true,
    "evidence": {
     "realH": "Try it with real PeopleSoft screenshots",
-    "imgs": [],
+    "imgs": [
+     {
+      "src": "eval/failures/case-faint-colour.png",
+      "alt": "Label colour changed very slightly (#555 to #5f5f5f): the area before and after, enlarged 4 times. The difference is barely visible.",
+      "inReal": false
+     },
+     {
+      "src": "eval/failures/case-thin-border.png",
+      "alt": "A field border colour changed (#b5c0cc to #8fa0b3): the area before and after, enlarged 4 times. The difference is barely visible.",
+      "inReal": false
+     }
+    ],
     "links": [
      "https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.055/peoplesoft-time-and-labor/timesheet-page-3.html",
      "https://docs.oracle.com/cd/F13810_02/hcm92pbr29/eng/hcm/htlr/task_ReportingTime-e31c63.html",
@@ -1993,6 +2012,7 @@
     "hrefs": [
      "how-it-works.html",
      "how-it-works.html#capture",
+     "how-it-works.html#elements",
      "how-it-works.html#reading",
      "how-it-works.html#team"
     ],
@@ -2010,12 +2030,12 @@
    "name": "Getting started at 375-light: no horizontal scroll, \"Start the walkthrough\" is above the fold (no scrolling) and at least 44 px tall, \"Open example\" is 44 px tall, colour scheme honoured",
    "ok": true,
    "evidence": {
-    "btnTop": 604,
-    "btnBottom": 648,
+    "btnTop": 564,
+    "btnBottom": 608,
     "btnH": 44,
     "btnW": 198,
     "secH": 48,
-    "h1Bottom": 262,
+    "h1Bottom": 222,
     "vh": 812,
     "scheme": "light"
    }
@@ -2041,7 +2061,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 350,
+    "top": 305,
     "targetH": 225,
     "visibleH": 225,
     "coveredH": 0,
@@ -2056,18 +2076,18 @@
   {
    "id": "12.4.375-light",
    "name": "tour step 4 at 375-light: card 1 (what the step points at) is not hidden by the tour panel (card fits: <= 25% covered; card taller than the free area above the bar: its top, title + crops, is visible above the bar)",
-   "ok": false,
+   "ok": true,
    "evidence": {
     "tall": true,
     "bottomBar": true,
     "free": 634,
     "card": {
      "found": true,
-     "top": 249,
-     "targetH": 1483,
-     "visibleH": 563,
+     "top": 166,
+     "targetH": 1530,
+     "visibleH": 646,
      "coveredH": 178,
-     "coveredFrac": 0.32,
+     "coveredFrac": 0.28,
      "panelH": 178,
      "panelTop": 634,
      "vh": 812,
@@ -2076,7 +2096,7 @@
     },
     "title": {
      "found": true,
-     "top": 266,
+     "top": 184,
      "targetH": 44,
      "visibleH": 44,
      "coveredH": 0,
@@ -2089,11 +2109,11 @@
     },
     "crops": {
      "found": true,
-     "top": 404,
+     "top": 368,
      "targetH": 243,
      "visibleH": 243,
-     "coveredH": 13,
-     "coveredFrac": 0.05,
+     "coveredH": 0,
+     "coveredFrac": 0,
      "panelH": 178,
      "panelTop": 634,
      "vh": 812,
@@ -2108,11 +2128,11 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 404,
+    "top": 368,
     "targetH": 243,
     "visibleH": 243,
-    "coveredH": 13,
-    "coveredFrac": 0.05,
+    "coveredH": 0,
+    "coveredFrac": 0,
     "panelH": 178,
     "panelTop": 634,
     "vh": 812,
@@ -2139,7 +2159,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 1750
+     "scrollY": 2308
     },
     "s4": {
      "title": true,
@@ -2147,7 +2167,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2289
+     "scrollY": 2885
     },
     "s5": {
      "title": true,
@@ -2155,7 +2175,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 5007
+     "scrollY": 5656
     }
    }
   },
@@ -2165,7 +2185,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 427,
+    "top": 385,
     "targetH": 44,
     "visibleH": 44,
     "coveredH": 0,
@@ -2268,12 +2288,12 @@
    "name": "Getting started at 375-dark: no horizontal scroll, \"Start the walkthrough\" is above the fold (no scrolling) and at least 44 px tall, \"Open example\" is 44 px tall, colour scheme honoured",
    "ok": true,
    "evidence": {
-    "btnTop": 604,
-    "btnBottom": 648,
+    "btnTop": 564,
+    "btnBottom": 608,
     "btnH": 44,
     "btnW": 198,
     "secH": 48,
-    "h1Bottom": 262,
+    "h1Bottom": 222,
     "vh": 812,
     "scheme": "dark"
    }
@@ -2299,7 +2319,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 350,
+    "top": 307,
     "targetH": 225,
     "visibleH": 225,
     "coveredH": 0,
@@ -2314,18 +2334,18 @@
   {
    "id": "12.4.375-dark",
    "name": "tour step 4 at 375-dark: card 1 (what the step points at) is not hidden by the tour panel (card fits: <= 25% covered; card taller than the free area above the bar: its top, title + crops, is visible above the bar)",
-   "ok": false,
+   "ok": true,
    "evidence": {
     "tall": true,
     "bottomBar": true,
     "free": 634,
     "card": {
      "found": true,
-     "top": 249,
-     "targetH": 1483,
-     "visibleH": 563,
+     "top": 166,
+     "targetH": 1530,
+     "visibleH": 646,
      "coveredH": 178,
-     "coveredFrac": 0.32,
+     "coveredFrac": 0.28,
      "panelH": 178,
      "panelTop": 634,
      "vh": 812,
@@ -2334,7 +2354,7 @@
     },
     "title": {
      "found": true,
-     "top": 266,
+     "top": 184,
      "targetH": 44,
      "visibleH": 44,
      "coveredH": 0,
@@ -2347,11 +2367,11 @@
     },
     "crops": {
      "found": true,
-     "top": 404,
+     "top": 368,
      "targetH": 243,
      "visibleH": 243,
-     "coveredH": 13,
-     "coveredFrac": 0.05,
+     "coveredH": 0,
+     "coveredFrac": 0,
      "panelH": 178,
      "panelTop": 634,
      "vh": 812,
@@ -2366,11 +2386,11 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 404,
+    "top": 368,
     "targetH": 243,
     "visibleH": 243,
-    "coveredH": 13,
-    "coveredFrac": 0.05,
+    "coveredH": 0,
+    "coveredFrac": 0,
     "panelH": 178,
     "panelTop": 634,
     "vh": 812,
@@ -2397,7 +2417,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 1750
+     "scrollY": 2306
     },
     "s4": {
      "title": true,
@@ -2405,7 +2425,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2289
+     "scrollY": 2885
     },
     "s5": {
      "title": true,
@@ -2413,7 +2433,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 5007
+     "scrollY": 5656
     }
    }
   },
@@ -2423,7 +2443,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 427,
+    "top": 385,
     "targetH": 44,
     "visibleH": 44,
     "coveredH": 0,
@@ -2563,7 +2583,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 340,
+    "top": 339,
     "targetH": 460,
     "visibleH": 460,
     "coveredH": 0,
@@ -2586,7 +2606,7 @@
     "card": {
      "found": true,
      "top": 308,
-     "targetH": 1061,
+     "targetH": 1108,
      "visibleH": 592,
      "coveredH": 0,
      "coveredFrac": 0,
@@ -2611,7 +2631,7 @@
     },
     "crops": {
      "found": true,
-     "top": 415,
+     "top": 462,
      "targetH": 183,
      "visibleH": 183,
      "coveredH": 0,
@@ -2630,7 +2650,7 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 415,
+    "top": 462,
     "targetH": 183,
     "visibleH": 183,
     "coveredH": 0,
@@ -2661,7 +2681,7 @@
      "skip": true,
      "nextTop": 159,
      "position": "sticky",
-     "scrollY": 806
+     "scrollY": 1057
     },
     "s4": {
      "title": true,
@@ -2669,7 +2689,7 @@
      "skip": true,
      "nextTop": 215,
      "position": "sticky",
-     "scrollY": 927
+     "scrollY": 1177
     },
     "s5": {
      "title": true,
@@ -2677,7 +2697,7 @@
      "skip": true,
      "nextTop": 191,
      "position": "sticky",
-     "scrollY": 2759
+     "scrollY": 3102
     }
    }
   },
@@ -2946,7 +2966,7 @@
    "name": "Sign off by keyboard completes (\"Signed off by QA on ...\") and the primary becomes the next step",
    "ok": true,
    "evidence": {
-    "signed": "Signed off by QAQA on 22 Nov 2026, 18:24.",
+    "signed": "Signed off by QAQA on 8 Dec 2026, 09:58.",
     "primary": "Use as new Before screenshot (promote)",
     "reached": true
    }
@@ -2961,7 +2981,7 @@
    "id": "13.14",
    "name": "total key presses for: landing -> tour -> review 2 changes -> Save result -> Sign off",
    "ok": null,
-   "evidence": 91
+   "evidence": 93
   },
   {
    "id": "13.15",
@@ -2986,7 +3006,8 @@
    "evidence": [
     "h1 Getting started",
     "h2 Take the walkthrough",
-    "h2 Try an example"
+    "h2 Try an example",
+    "h2 Other ways in"
    ]
   },
   {
@@ -3038,9 +3059,9 @@
    "evidence": [
     "- region \"Step 1 of 5. This is the page before the update.\":",
     "  - heading \"Step 1 of 5. This is the page before the update.\" [level=2]",
-    "  - 'figure \"Before: Time & Labor – Timesheet (a fictional demo page)\"':",
+    "  - 'figure \"Before: Time & Labor – Timesheet (demo page)\"':",
     "    - button \"Enlarge image\"",
-    "    - text: \"Before: Time & Labor – Timesheet (a fictional demo page)\"",
+    "    - text: \"Before: Time & Labor – Timesheet (demo page)\"",
     "  - button \"Next\"",
     "  - button \"Skip tour\"",
     "  - paragraph:",
@@ -3055,6 +3076,7 @@
    "evidence": [
     "h1 Result",
     "h2 What's happening",
+    "h2 Fields, buttons and tables",
     "h2 Changes to review",
     "h3 Change 1 of 2 · middle left of the page ",
     "h3 Change 2 of 2 · middle left of the page "
@@ -3235,7 +3257,7 @@
      "x": 23,
      "y": 518,
      "w": 328,
-     "h": 267,
+     "h": 245,
      "vw": 375,
      "vh": 812,
      "focus": "tour-title",
@@ -3275,7 +3297,7 @@
     "x": 23,
     "y": 518,
     "w": 328,
-    "h": 267,
+    "h": 245,
     "vw": 375,
     "vh": 812,
     "focus": "tour-before",
@@ -3306,7 +3328,7 @@
     "x": 23,
     "y": 518,
     "w": 328,
-    "h": 267,
+    "h": 245,
     "vw": 375,
     "vh": 812,
     "focus": "tour-before",
@@ -3677,7 +3699,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 518,
+     "nextBottom": 519,
      "nextH": 44,
      "vh": 900
     },
@@ -3724,7 +3746,7 @@
      "status": "FAIL — 2 changes found (",
      "regions": 2,
      "notice": "none",
-     "ms": 1127
+     "ms": 1839
     },
     {
      "id": "hcm-job-data",
@@ -3732,7 +3754,7 @@
      "status": "FAIL — 3 changes found (",
      "regions": 3,
      "notice": "none",
-     "ms": 836
+     "ms": 1885
     },
     {
      "id": "hcm-personal-data",
@@ -3740,7 +3762,7 @@
      "status": "FAIL — 4 changes found (",
      "regions": 4,
      "notice": "none",
-     "ms": 739
+     "ms": 1517
     },
     {
      "id": "fscm-voucher",
@@ -3748,7 +3770,7 @@
      "status": "FAIL — 4 changes found (",
      "regions": 4,
      "notice": "none",
-     "ms": 1108
+     "ms": 1333
     },
     {
      "id": "fscm-po",
@@ -3756,7 +3778,7 @@
      "status": "FAIL — 1 change found (u",
      "regions": 1,
      "notice": "none",
-     "ms": 783
+     "ms": 1096
     },
     {
      "id": "hcm-job-data-shifted",
@@ -3764,7 +3786,7 @@
      "status": "PASS — no unexpected cha",
      "regions": 0,
      "notice": "none",
-     "ms": 835
+     "ms": 1181
     },
     {
      "id": "hcm-job-data-zoom110",
@@ -3772,7 +3794,7 @@
      "status": "FAIL — 25 changes found ",
      "regions": 25,
      "notice": "none",
-     "ms": 893
+     "ms": 1348
     },
     {
      "id": "fscm-po-identical",
@@ -3780,7 +3802,7 @@
      "status": "PASS — no unexpected cha",
      "regions": 0,
      "notice": "none",
-     "ms": 795
+     "ms": 1209
     }
    ]
   },

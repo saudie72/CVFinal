@@ -1,0 +1,23 @@
+[
+ {
+  "id": "same-slower",
+  "before": "baseline.webm",
+  "after": "same-slower.webm",
+  "steps": 4,
+  "firstDiff": null
+ },
+ {
+  "id": "changed-step3",
+  "before": "baseline.webm",
+  "after": "changed-step3.webm",
+  "steps": 4,
+  "firstDiff": 3
+ },
+ {
+  "id": "changed-step2",
+  "before": "baseline.webm",
+  "after": "changed-step2.webm",
+  "steps": 4,
+  "firstDiff": 2
+ }
+]

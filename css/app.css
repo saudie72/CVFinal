@@ -1282,3 +1282,51 @@ dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px
   .tab[aria-selected="true"] { outline: 2px solid Highlight; }
   .icon { background-color: CanvasText; }
 }
+
+/* ── Extras: text read in each change (OCR) and the field/button/table inventory ─────────── */
+.region-text { margin: 0 0 .6rem; padding: .45rem .7rem; border-left: 3px solid var(--border); background: var(--panel-2); border-radius: var(--radius-md); font-size: .95rem; overflow-wrap: anywhere; }
+.region-text[data-state="reading"], .region-text[data-state="skipped"], .region-text[data-state="error"], .region-text[data-state="none"] { color: var(--text-2); }
+.region-text[data-state="changed"], .region-text[data-state="added"], .region-text[data-state="removed"] { border-left-color: var(--accent); }
+.elements { margin: .9rem 0 0; padding: .7rem .9rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-2); }
+.elements h2 { font-size: 1rem; margin: 0 0 .3rem; }
+.elements #elements-summary { margin: 0 0 .35rem; font-weight: 600; }
+.elements ul { margin: 0 0 .4rem; padding-left: 1.2rem; }
+.elements p:last-child { margin-bottom: 0; }
+.photo-dialog { width: min(960px, 96vw); }
+.photo-wrap { position: relative; margin: 0 0 .6rem; touch-action: none; }
+.photo-wrap canvas { margin: 0; }
+.photo-handle { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 3px solid #1b1b1b; background: #ffd400; cursor: grab; padding: 0; box-shadow: 0 0 0 2px #fff; }
+.photo-handle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.photo-actions { margin-top: .5rem; align-items: center; }
+
+/* ── Compare recordings page ─────────────────────────────────────────────────────────── */
+.rec-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .8rem; }
+.rec-steps { list-style: none; padding: 0; margin: .8rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .8rem; }
+.rec-step { border: 1px solid var(--border); border-radius: var(--radius-md); padding: .7rem .8rem; background: var(--panel); }
+.rec-step[data-status="FAIL"], .rec-step[data-status="MISSING"], .rec-step[data-status="EXTRA"] { border-color: var(--fail); }
+.rec-step[data-first="true"] { box-shadow: 0 0 0 2px var(--fail); }
+.rec-step-head { display: flex; flex-wrap: wrap; gap: .4rem; align-items: baseline; }
+.rec-step-status { color: var(--text-2); font-size: .9rem; }
+.rec-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.rec-thumbs figure { margin: 0; }
+.rec-thumbs canvas { width: 100%; height: auto; display: block; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.rec-thumbs figcaption { font-size: .8rem; color: var(--text-2); }
+#rec-summary[data-state="fail"] { color: var(--fail); font-weight: 650; }
+#rec-summary[data-state="pass"] { font-weight: 650; }
+#rec-detail canvas { width: 100%; height: auto; }
+#rec-example { max-width: 100%; }
+.table.wrap th, .table.wrap td { white-space: normal; vertical-align: top; }
+.eval-figure { margin: 1rem 0; }
+.eval-figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); background: #fff; }
+.eval-figure figcaption { color: var(--text-2); font-size: .92rem; margin-top: .35rem; }
+.eval-lead { font-size: 1.05rem; }
+.ways { margin: .3rem 0 0; padding-left: 1.2rem; }
+.ways li { margin: .25rem 0; }
+
+/* Phones: the header links wrap onto a second row instead of scrolling sideways, so How it works and
+   Resources are always visible at 375 px (QA 10.3.375). Overrides the scroller above. */
+@media (max-width: 720px) {
+  .app-nav { overflow: visible; -webkit-mask-image: none; mask-image: none; animation: none !important; }
+  .app-nav ul { flex-wrap: wrap; width: auto; min-width: 0; row-gap: .1rem; }
+  .app-nav a { padding: 0 .6rem; }
+}

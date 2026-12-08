@@ -1,0 +1,1413 @@
+{
+ "summary": {
+  "date": "2026-12-08",
+  "pairs": {
+   "n": 50,
+   "accuracy": 80,
+   "confusion": {
+    "PASS": {
+     "PASS": 10,
+     "FAIL": 0
+    },
+    "FAIL": {
+     "PASS": 10,
+     "FAIL": 30
+    }
+   },
+   "easy": {
+    "n": 40,
+    "accuracy": 100
+   },
+   "hard": {
+    "n": 10,
+    "accuracy": 0
+   },
+   "located": {
+    "n": 40,
+    "found": 30,
+    "rate": 75
+   },
+   "extraRegionsPerPair": 0.03,
+   "byMutation": {
+    "identical": {
+     "title": "Same page captured twice",
+     "n": 5,
+     "correct": 5
+    },
+    "scrolled": {
+     "title": "Page scrolled 5 px (alignment)",
+     "n": 5,
+     "correct": 5
+    },
+    "rename-label": {
+     "title": "A field label renamed",
+     "n": 5,
+     "correct": 5
+    },
+    "value-change": {
+     "title": "A field value changed",
+     "n": 5,
+     "correct": 5
+    },
+    "remove-field": {
+     "title": "A field and its label removed",
+     "n": 5,
+     "correct": 5
+    },
+    "add-button": {
+     "title": "A new button added to the toolbar",
+     "n": 5,
+     "correct": 5
+    },
+    "move-button": {
+     "title": "A toolbar button moved to the title row",
+     "n": 5,
+     "correct": 5
+    },
+    "bold-label": {
+     "title": "A label turned bold",
+     "n": 5,
+     "correct": 5
+    },
+    "faint-colour": {
+     "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+     "n": 5,
+     "correct": 0
+    },
+    "border-colour": {
+     "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+     "n": 5,
+     "correct": 0
+    }
+   },
+   "medianMs": 414.1
+  },
+  "ocr": {
+   "n": 20,
+   "ok": 19,
+   "rate": 95,
+   "byMutation": {
+    "rename-label": {
+     "n": 5,
+     "ok": 5
+    },
+    "value-change": {
+     "n": 5,
+     "ok": 5
+    },
+    "remove-field": {
+     "n": 5,
+     "ok": 4
+    },
+    "add-button": {
+     "n": 5,
+     "ok": 5
+    }
+   }
+  },
+  "elements": {
+   "n": 15,
+   "ok": 14,
+   "rate": 93.3,
+   "falseOnUnchanged": 0,
+   "unchangedPairs": 10
+  },
+  "photos": {
+   "n": 16,
+   "accuracy": 100,
+   "confusion": {
+    "PASS": {
+     "PASS": 8,
+     "FAIL": 0
+    },
+    "FAIL": {
+     "PASS": 0,
+     "FAIL": 8
+    }
+   },
+   "cornerErrPxMedian": 1.5,
+   "within1pct": 16,
+   "byMode": {
+    "after-photo": {
+     "n": 10,
+     "correct": 10
+    },
+    "both-photos": {
+     "n": 6,
+     "correct": 6
+    }
+   }
+  },
+  "recordings": {
+   "n": 3,
+   "ok": 3
+  },
+  "consoleErrors": []
+ },
+ "pairs": [
+  {
+   "id": "tl-timesheet__identical",
+   "page": "tl-timesheet",
+   "mutation": "identical",
+   "title": "Same page captured twice",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 558.9,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "tl-timesheet__scrolled",
+   "page": "tl-timesheet",
+   "mutation": "scrolled",
+   "title": "Page scrolled 5 px (alignment)",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 413.3,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "tl-timesheet__rename-label",
+   "page": "tl-timesheet",
+   "mutation": "rename-label",
+   "title": "A field label renamed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 520.1,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "code"
+    ],
+    "readBefore": "Emplid",
+    "readAfter": "EmpliD Code",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "tl-timesheet__value-change",
+   "page": "tl-timesheet",
+   "mutation": "value-change",
+   "title": "A field value changed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 414.9,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "000123"
+    ],
+    "expectAdded": [
+     "300123"
+    ],
+    "readBefore": "EmpllD | 000123",
+    "readAfter": "EmpllD | 300123",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "tl-timesheet__remove-field",
+   "page": "tl-timesheet",
+   "mutation": "remove-field",
+   "title": "A field and its label removed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 462.3,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "reported",
+     "status"
+    ],
+    "expectAdded": [],
+    "readBefore": "Reported Status | Needs Approval",
+    "readAfter": "SF",
+    "ok": true,
+    "describe": [
+     "removed"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "tl-timesheet__add-button",
+   "page": "tl-timesheet",
+   "mutation": "add-button",
+   "title": "A new button added to the toolbar",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 407.6,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "print"
+    ],
+    "readBefore": "= / _",
+    "readAfter": "Print",
+    "ok": true,
+    "describe": [
+     "added"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "tl-timesheet__move-button",
+   "page": "tl-timesheet",
+   "mutation": "move-button",
+   "title": "A toolbar button moved to the title row",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 2,
+   "ms": 457.7,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "tl-timesheet__bold-label",
+   "page": "tl-timesheet",
+   "mutation": "bold-label",
+   "title": "A label turned bold",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 413.8,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 0
+  },
+  {
+   "id": "tl-timesheet__faint-colour",
+   "page": "tl-timesheet",
+   "mutation": "faint-colour",
+   "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 406.4,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/tl-timesheet__faint-colour.png"
+  },
+  {
+   "id": "tl-timesheet__border-colour",
+   "page": "tl-timesheet",
+   "mutation": "border-colour",
+   "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 399.8,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/tl-timesheet__border-colour.png"
+  },
+  {
+   "id": "hcm-job-data__identical",
+   "page": "hcm-job-data",
+   "mutation": "identical",
+   "title": "Same page captured twice",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 410.5,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-job-data__scrolled",
+   "page": "hcm-job-data",
+   "mutation": "scrolled",
+   "title": "Page scrolled 5 px (alignment)",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 417.1,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-job-data__rename-label",
+   "page": "hcm-job-data",
+   "mutation": "rename-label",
+   "title": "A field label renamed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 472.2,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "code"
+    ],
+    "readBefore": "Name",
+    "readAfter": "Name Code",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-job-data__value-change",
+   "page": "hcm-job-data",
+   "mutation": "value-change",
+   "title": "A field value changed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 376.7,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "0"
+    ],
+    "expectAdded": [
+     "3"
+    ],
+    "readBefore": "Emp! Record 0",
+    "readAfter": "Emp! Record 3",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-job-data__remove-field",
+   "page": "hcm-job-data",
+   "mutation": "remove-field",
+   "title": "A field and its label removed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 454.3,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "comp",
+     "rate"
+    ],
+    "expectAdded": [],
+    "readBefore": "Comp Rate | 68,500.00 USD",
+    "readAfter": "SF",
+    "ok": true,
+    "describe": [
+     "removed"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-job-data__add-button",
+   "page": "hcm-job-data",
+   "mutation": "add-button",
+   "title": "A new button added to the toolbar",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 675.8,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "print"
+    ],
+    "readBefore": "= / _",
+    "readAfter": "Print",
+    "ok": true,
+    "describe": [
+     "added"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-job-data__move-button",
+   "page": "hcm-job-data",
+   "mutation": "move-button",
+   "title": "A toolbar button moved to the title row",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 2,
+   "ms": 432.6,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-job-data__bold-label",
+   "page": "hcm-job-data",
+   "mutation": "bold-label",
+   "title": "A label turned bold",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 402,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-job-data__faint-colour",
+   "page": "hcm-job-data",
+   "mutation": "faint-colour",
+   "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 532.4,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/hcm-job-data__faint-colour.png"
+  },
+  {
+   "id": "hcm-job-data__border-colour",
+   "page": "hcm-job-data",
+   "mutation": "border-colour",
+   "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 522.8,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/hcm-job-data__border-colour.png"
+  },
+  {
+   "id": "hcm-personal-data__identical",
+   "page": "hcm-personal-data",
+   "mutation": "identical",
+   "title": "Same page captured twice",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 443.5,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-personal-data__scrolled",
+   "page": "hcm-personal-data",
+   "mutation": "scrolled",
+   "title": "Page scrolled 5 px (alignment)",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 398.9,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-personal-data__rename-label",
+   "page": "hcm-personal-data",
+   "mutation": "rename-label",
+   "title": "A field label renamed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 407.9,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "code"
+    ],
+    "readBefore": "Date of Birth",
+    "readAfter": "Date of Birth Code",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-personal-data__value-change",
+   "page": "hcm-personal-data",
+   "mutation": "value-change",
+   "title": "A field value changed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 447.5,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "000123"
+    ],
+    "expectAdded": [
+     "300123"
+    ],
+    "readBefore": "EmpliD 000123",
+    "readAfter": "EmpliID 300123",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-personal-data__remove-field",
+   "page": "hcm-personal-data",
+   "mutation": "remove-field",
+   "title": "A field and its label removed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 518,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "dept",
+     "id"
+    ],
+    "expectAdded": [],
+    "readBefore": "DeptID 4410",
+    "readAfter": "",
+    "ok": false,
+    "describe": [
+     "removed"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-personal-data__add-button",
+   "page": "hcm-personal-data",
+   "mutation": "add-button",
+   "title": "A new button added to the toolbar",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 414.1,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "print"
+    ],
+    "readBefore": "= / _",
+    "readAfter": "Print",
+    "ok": true,
+    "describe": [
+     "added"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-personal-data__move-button",
+   "page": "hcm-personal-data",
+   "mutation": "move-button",
+   "title": "A toolbar button moved to the title row",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 2,
+   "ms": 489.4,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "hcm-personal-data__bold-label",
+   "page": "hcm-personal-data",
+   "mutation": "bold-label",
+   "title": "A label turned bold",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 356.3,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 0
+  },
+  {
+   "id": "hcm-personal-data__faint-colour",
+   "page": "hcm-personal-data",
+   "mutation": "faint-colour",
+   "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 346.8,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/hcm-personal-data__faint-colour.png"
+  },
+  {
+   "id": "hcm-personal-data__border-colour",
+   "page": "hcm-personal-data",
+   "mutation": "border-colour",
+   "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 352.6,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/hcm-personal-data__border-colour.png"
+  },
+  {
+   "id": "fscm-voucher__identical",
+   "page": "fscm-voucher",
+   "mutation": "identical",
+   "title": "Same page captured twice",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 337.9,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-voucher__scrolled",
+   "page": "fscm-voucher",
+   "mutation": "scrolled",
+   "title": "Page scrolled 5 px (alignment)",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 619.4,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-voucher__rename-label",
+   "page": "fscm-voucher",
+   "mutation": "rename-label",
+   "title": "A field label renamed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 385.7,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "code"
+    ],
+    "readBefore": "Voucher ID",
+    "readAfter": "Voucher ID Code",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-voucher__value-change",
+   "page": "fscm-voucher",
+   "mutation": "value-change",
+   "title": "A field value changed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 327.8,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "inv20260418"
+    ],
+    "expectAdded": [
+     "inv50260418"
+    ],
+    "readBefore": "INV-2026-0418",
+    "readAfter": "INV-5026-0418",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-voucher__remove-field",
+   "page": "fscm-voucher",
+   "mutation": "remove-field",
+   "title": "A field and its label removed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 391.3,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "gross",
+     "invoice",
+     "amount"
+    ],
+    "expectAdded": [],
+    "readBefore": "Gross Invoice Amount | 1,250.00 USD",
+    "readAfter": "SF",
+    "ok": true,
+    "describe": [
+     "removed"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "fscm-voucher__add-button",
+   "page": "fscm-voucher",
+   "mutation": "add-button",
+   "title": "A new button added to the toolbar",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 415.3,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "print"
+    ],
+    "readBefore": "= / _",
+    "readAfter": "Print",
+    "ok": true,
+    "describe": [
+     "added"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "fscm-voucher__move-button",
+   "page": "fscm-voucher",
+   "mutation": "move-button",
+   "title": "A toolbar button moved to the title row",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 2,
+   "ms": 393.9,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "fscm-voucher__bold-label",
+   "page": "fscm-voucher",
+   "mutation": "bold-label",
+   "title": "A label turned bold",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 468.8,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-voucher__faint-colour",
+   "page": "fscm-voucher",
+   "mutation": "faint-colour",
+   "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 330.1,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/fscm-voucher__faint-colour.png"
+  },
+  {
+   "id": "fscm-voucher__border-colour",
+   "page": "fscm-voucher",
+   "mutation": "border-colour",
+   "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 361.1,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/fscm-voucher__border-colour.png"
+  },
+  {
+   "id": "fscm-po__identical",
+   "page": "fscm-po",
+   "mutation": "identical",
+   "title": "Same page captured twice",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 314.8,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-po__scrolled",
+   "page": "fscm-po",
+   "mutation": "scrolled",
+   "title": "Page scrolled 5 px (alignment)",
+   "hard": false,
+   "expect": "PASS",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 427.7,
+   "statusOk": true,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-po__rename-label",
+   "page": "fscm-po",
+   "mutation": "rename-label",
+   "title": "A field label renamed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 399.7,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "code"
+    ],
+    "readBefore": "PO Date",
+    "readAfter": "PO Date Code",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-po__value-change",
+   "page": "fscm-po",
+   "mutation": "value-change",
+   "title": "A field value changed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 487.8,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "0000001042"
+    ],
+    "expectAdded": [
+     "3000001042"
+    ],
+    "readBefore": "POID | 0000001042",
+    "readAfter": "POID | 3000001042",
+    "ok": true,
+    "describe": [
+     "changed"
+    ]
+   },
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-po__remove-field",
+   "page": "fscm-po",
+   "mutation": "remove-field",
+   "title": "A field and its label removed",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 520.2,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [
+     "vendor"
+    ],
+    "expectAdded": [],
+    "readBefore": "Vendor | 0000045 Harbor Office Supply (fictional)",
+    "readAfter": "",
+    "ok": true,
+    "describe": [
+     "removed"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": false
+  },
+  {
+   "id": "fscm-po__add-button",
+   "page": "fscm-po",
+   "mutation": "add-button",
+   "title": "A new button added to the toolbar",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 485,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "ocr": {
+    "expectGone": [],
+    "expectAdded": [
+     "print"
+    ],
+    "readBefore": "= / _",
+    "readAfter": "Print",
+    "ok": true,
+    "describe": [
+     "added"
+    ]
+   },
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "fscm-po__move-button",
+   "page": "fscm-po",
+   "mutation": "move-button",
+   "title": "A toolbar button moved to the title row",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 3,
+   "ms": 373.5,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 1,
+   "elementChanges": 1,
+   "elementOk": true
+  },
+  {
+   "id": "fscm-po__bold-label",
+   "page": "fscm-po",
+   "mutation": "bold-label",
+   "title": "A label turned bold",
+   "hard": false,
+   "expect": "FAIL",
+   "got": "FAIL",
+   "regions": 1,
+   "ms": 441.2,
+   "statusOk": true,
+   "found": true,
+   "extraRegions": 0,
+   "elementChanges": 0
+  },
+  {
+   "id": "fscm-po__faint-colour",
+   "page": "fscm-po",
+   "mutation": "faint-colour",
+   "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 373.2,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/fscm-po__faint-colour.png"
+  },
+  {
+   "id": "fscm-po__border-colour",
+   "page": "fscm-po",
+   "mutation": "border-colour",
+   "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+   "hard": true,
+   "expect": "FAIL",
+   "got": "PASS",
+   "regions": 0,
+   "ms": 381.9,
+   "statusOk": false,
+   "found": false,
+   "extraRegions": 0,
+   "elementChanges": 0,
+   "picture": "eval/failures/fscm-po__border-colour.png"
+  }
+ ],
+ "photos": [
+  {
+   "id": "tl-timesheet__identical__after-photo",
+   "pair": "tl-timesheet__identical",
+   "mode": "after-photo",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.8,
+   "cornerErrPct": 0.09,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "tl-timesheet__remove-field__after-photo",
+   "pair": "tl-timesheet__remove-field",
+   "mode": "after-photo",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.7,
+   "cornerErrPct": 0.09,
+   "got": "FAIL",
+   "regions": 1,
+   "statusOk": true,
+   "found": false,
+   "picture": "eval/failures/tl-timesheet__remove-field__after-photo.png",
+   "boxes": "100x19@589,206"
+  },
+  {
+   "id": "hcm-job-data__identical__after-photo",
+   "pair": "hcm-job-data__identical",
+   "mode": "after-photo",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.5,
+   "cornerErrPct": 0.07,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "hcm-job-data__remove-field__after-photo",
+   "pair": "hcm-job-data__remove-field",
+   "mode": "after-photo",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "got": "FAIL",
+   "regions": 3,
+   "statusOk": true,
+   "found": true,
+   "boxes": "45x18@597,573 51x19@645,573 33x15@553,576"
+  },
+  {
+   "id": "hcm-personal-data__identical__after-photo",
+   "pair": "hcm-personal-data__identical",
+   "mode": "after-photo",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "hcm-personal-data__remove-field__after-photo",
+   "pair": "hcm-personal-data__remove-field",
+   "mode": "after-photo",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "got": "FAIL",
+   "regions": 2,
+   "statusOk": true,
+   "found": true,
+   "boxes": "29x18@188,636 29x14@133,638"
+  },
+  {
+   "id": "fscm-voucher__identical__after-photo",
+   "pair": "fscm-voucher__identical",
+   "mode": "after-photo",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "fscm-voucher__remove-field__after-photo",
+   "pair": "fscm-voucher__remove-field",
+   "mode": "after-photo",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.5,
+   "cornerErrPct": 0.07,
+   "got": "FAIL",
+   "regions": 3,
+   "statusOk": true,
+   "found": true,
+   "boxes": "36x19@189,301 48x17@94,302 24x17@248,302"
+  },
+  {
+   "id": "fscm-po__identical__after-photo",
+   "pair": "fscm-po__identical",
+   "mode": "after-photo",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "fscm-po__remove-field__after-photo",
+   "pair": "fscm-po__remove-field",
+   "mode": "after-photo",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 2,
+   "cornerErrPct": 0.1,
+   "got": "FAIL",
+   "regions": 3,
+   "statusOk": true,
+   "found": true,
+   "boxes": "97x19@183,237 131x21@283,237 41x15@128,240"
+  },
+  {
+   "id": "tl-timesheet__identical__both-photos",
+   "pair": "tl-timesheet__identical",
+   "mode": "both-photos",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.5,
+   "cornerErrPct": 0.07,
+   "cornerErrPxBefore": 1.6,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "tl-timesheet__add-button__both-photos",
+   "pair": "tl-timesheet__add-button",
+   "mode": "both-photos",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.5,
+   "cornerErrPct": 0.07,
+   "cornerErrPxBefore": 1.4,
+   "got": "FAIL",
+   "regions": 1,
+   "statusOk": true,
+   "found": true,
+   "boxes": "35x19@445,244"
+  },
+  {
+   "id": "hcm-job-data__identical__both-photos",
+   "pair": "hcm-job-data__identical",
+   "mode": "both-photos",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "cornerErrPxBefore": 1.1,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "hcm-job-data__add-button__both-photos",
+   "pair": "hcm-job-data__add-button",
+   "mode": "both-photos",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.4,
+   "cornerErrPct": 0.07,
+   "cornerErrPxBefore": 1.6,
+   "got": "FAIL",
+   "regions": 1,
+   "statusOk": true,
+   "found": true,
+   "boxes": "35x19@614,651"
+  },
+  {
+   "id": "hcm-personal-data__identical__both-photos",
+   "pair": "hcm-personal-data__identical",
+   "mode": "both-photos",
+   "expect": "PASS",
+   "method": "quad+bezel",
+   "cornerErrPx": 1.6,
+   "cornerErrPct": 0.08,
+   "cornerErrPxBefore": 1.6,
+   "got": "PASS",
+   "regions": 0,
+   "statusOk": true,
+   "boxes": ""
+  },
+  {
+   "id": "hcm-personal-data__add-button__both-photos",
+   "pair": "hcm-personal-data__add-button",
+   "mode": "both-photos",
+   "expect": "FAIL",
+   "method": "quad+bezel",
+   "cornerErrPx": 2,
+   "cornerErrPct": 0.1,
+   "cornerErrPxBefore": 1.4,
+   "got": "FAIL",
+   "regions": 1,
+   "statusOk": true,
+   "found": true,
+   "boxes": "35x19@510,713"
+  }
+ ],
+ "recordings": [
+  {
+   "id": "same-slower",
+   "expect": null,
+   "got": null,
+   "ok": true,
+   "stepsBefore": 4,
+   "stepsAfter": 4,
+   "seconds": 9.8
+  },
+  {
+   "id": "changed-step3",
+   "expect": 3,
+   "got": 3,
+   "ok": true,
+   "stepsBefore": 4,
+   "stepsAfter": 4,
+   "seconds": 8.7
+  },
+  {
+   "id": "changed-step2",
+   "expect": 2,
+   "got": 2,
+   "ok": true,
+   "stepsBefore": 4,
+   "stepsAfter": 4,
+   "seconds": 9.2
+  }
+ ]
+}

@@ -32,7 +32,109 @@
       <li><a href="#tech">The technology in plain words</a></li><li><a href="#capture">Capture standard</a></li><li><a href="#reading">Reading a result</a></li>
       <li><a href="#zones">Ignore zones</a></li><li><a href="#storage">Your data and storage</a></li><li><a href="#limits">Limits</a></li>
       <li><a href="#try-real">Try it with real PeopleSoft screenshots</a></li><li><a href="#team">Who built this</a></li>
+      <li><a href="#who">Who it is for</a></li><li><a href="#techniques">Computer vision techniques (course labs)</a></li>
+      <li><a href="#text">Reading the text</a></li><li><a href="#elements">Fields, buttons and tables</a></li>
+      <li><a href="#photos">Phone photos of a screen</a></li><li><a href="#recordings">Screen recordings</a></li>
+      <li><a href="#evaluation"><strong>How well it works</strong> (test set and score)</a></li>
     </ul></nav>
+
+    <section id="who"><h2>Who it is for</h2>
+      <p><strong>A PeopleSoft QA tester or test lead</strong> who must check hundreds of pages by eye after every PeopleTools patch, PUM image or customization, and sign off that nothing changed by accident. Today that means flipping between two screenshots, page after page; a moved button or a cut-off column is easy to miss, and a missed one reaches production. The inspector does the looking: it outlines every change, says what kind of change it is, reads the text that changed, and keeps the evidence for sign-off.</p>
+    </section>
+
+    <section id="techniques"><h2>Computer vision techniques (course labs)</h2>
+      <p>Every technique below does real work in the app. They come from all three groups of the CAI 2840 technique menu.</p>
+      <div class="table-wrap"><table class="table wrap">
+        <thead><tr><th scope="col">Technique</th><th scope="col">Group · course lab</th><th scope="col">What it does in the app</th><th scope="col">File</th></tr></thead>
+        <tbody>
+          <tr><td>Pixel arithmetic (<code>absdiff</code>), thresholding and masks</td><td>A · Labs 01–02</td><td>Subtracts Before from After; keeps differences above T; ignore zones are masks</td><td><code>js/cv/pipeline.js</code></td></tr>
+          <tr><td>Filtering: Gaussian blur, morphology, Canny edges</td><td>A · Lab 08</td><td>Blur removes rendering noise; dilate/erode join and clean changes; Canny finds field and screen edges</td><td><code>js/cv/pipeline.js</code>, <code>js/cv/elements.js</code>, <code>js/cv/rectify.js</code></td></tr>
+          <tr><td>Reading video frame by frame</td><td>B · Lab 04</td><td>Finds each page you stopped on in a screen recording and pairs the steps</td><td><code>js/recording.js</code></td></tr>
+          <tr><td>Contours, counting and shape measurement</td><td>B · Lab 05</td><td>Turns changed pixels into numbered boxes; finds fields, buttons and table cells; finds the screen in a photo</td><td><code>js/cv/pipeline.js</code>, <code>js/cv/elements.js</code>, <code>js/cv/rectify.js</code></td></tr>
+          <tr><td>Lines with the Hough transform</td><td>B · Lab 09</td><td>Counts the long ruled lines of tables and sections</td><td><code>js/cv/elements.js</code></td></tr>
+          <tr><td>Alignment: template matching, ORB features + homography, perspective transform</td><td>B · Lab 11</td><td>Lines up a shifted or zoomed After screenshot; straightens a phone photo of a monitor</td><td><code>js/cv/align.js</code>, <code>js/cv/rectify.js</code></td></tr>
+          <tr><td>Text recognition with a deep network (OCR)</td><td>C · Lab 19</td><td>Tesseract's LSTM model reads the words inside each change: "Dept ID" became "Department"</td><td><code>ocr.worker.js</code>, <code>js/ocr-client.js</code></td></tr>
+          <tr><td>Similarity (SSIM) and heat map</td><td>A · Labs 01–03</td><td>A 0–1 similarity score and a colour map of where the page changed most</td><td><code>js/cv/ssim.js</code>, <code>js/cv/heatmap.js</code></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="text"><h2>Reading the text in each change</h2>
+      <p>Each change card says what happened to the words in that area, for example <em>Text: "Dept ID" became "Department"</em>, <em>new text appeared: "Print"</em>, or <em>the words did not change; the look did</em> (a colour, font or position change). The worker cuts the change out of both screenshots, widens it to the whole line of text, enlarges it 2–3×, and Tesseract (an LSTM neural network, self-hosted, Apache-2.0) reads both sides. When the first reading is unsure, it reads a cleaned copy too: text turned black on white and the box borders removed by morphology, which rescues text inside fields and on dark buttons. Only the words that differ are shown.</p>
+      <p>The text is extra evidence. PASS or FAIL still comes from the pixels, and OCR can misread (it read "Dept ID" as "DeptID" once in testing).</p>
+    </section>
+
+    <section id="elements"><h2>Fields, buttons and tables</h2>
+      <p>The result panel lists what kind of things changed: <em>"1 field removed · 6 buttons or tabs moved"</em>, <em>"table 10 → 9 columns"</em>. On both screenshots the worker finds edges (Canny), traces contours, and keeps box-shaped ones the size of a field or button. A box with light fill and text on the left is a field; a filled box, or one with centred text, is a button or tab. Boxes that touch their neighbours are table cells, counted as rows and columns. The Hough transform counts long ruled lines. Before and After are then matched: same place and size (unchanged), same size elsewhere (moved), overlapping but resized, or only on one side (added or removed).</p>
+    </section>
+
+    <section id="photos"><h2>Phone photos of a screen</h2>
+      <p>No screenshot tool on the test PC? Photograph the monitor with your phone (<strong>Take a photo of the screen</strong>, or choose a JPEG). The worker finds the screen: blur, Canny edges, contours, and the largest four-cornered shape, then walks in past the dark bezel. You can drag the four corners before it is used. A perspective transform straightens it to the Before screenshot's size, and the lighting is evened out (each colour divided by a smooth estimate of the white page). Photos are compared with a less sensitive setting (threshold 60, one erosion, a 6-pixel edge band ignored), because a photo is never as sharp as a screenshot. Use a real screenshot whenever you can.</p>
+    </section>
+
+    <section id="recordings"><h2>Screen recordings</h2>
+      <p>On <a href="recordings.html">Recordings</a>, give it two screen recordings of the same transaction, before and after the update. The browser decodes each video and the app reads it frame by frame (8 frames a second). A <em>step</em> is a page that stays still for at least 0.4 seconds; loading flashes are skipped. Steps are paired with a sequence alignment, so a longer pause or an extra step does not shift the rest. Each pair is compared like two screenshots, and the first step that differs is highlighted. Nothing is uploaded.</p>
+    </section>
+
+    <!-- EVAL:START (generated by tools/eval/run_eval.js; do not edit by hand) -->
+    <section id="evaluation"><h2>How well it works</h2>
+      <p class="eval-lead">On 50 held-out screenshot pairs the inspector gave the right PASS/FAIL answer <strong>80%</strong> of the time: <strong>100%</strong> on the 40 ordinary changes and 0% on the 10 deliberately tiny ones. It raised no false alarm on the unchanged pages. Measured 2026-12-08.</p>
+
+      <h3>The test set</h3>
+      <p>None of these images were used to tune the inspector (tuning used <code>samples/</code> and <code>tools/cv-test/fixtures</code>). <code>tools/eval/build_testset.js</code> opens 5 Demo ERP pages in Chromium (1366×900, PNG, the capture standard), and for each one makes 10 After versions with exactly one scripted change, so the right answer is known: 50 pairs, 10 that should PASS and 40 that should FAIL. 16 simulated phone photos of those screens and 3 screen-recording comparisons were added. All data is fictional. Rebuild and re-score with <code>node tools/eval/build_testset.js</code>, <code>python3 tools/eval/make_photos.py</code>, <code>python3 tools/eval/make_recordings.py</code>, <code>node tools/eval/run_eval.js</code>; every number is in <a href="eval/results.json">eval/results.json</a>.</p>
+
+      <h3>Confusion table (screenshot pairs, default settings)</h3>
+      <div class="table-wrap"><table class="table">
+        <thead><tr><th scope="col">Right answer</th><th scope="col">Inspector said PASS</th><th scope="col">Inspector said FAIL</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">PASS (no change, or scrolled 5 px)</th><td>10</td><td>0</td></tr>
+          <tr><th scope="row">FAIL (one change planted)</th><td>10</td><td>30</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>By kind of change</h3>
+      <div class="table-wrap"><table class="table wrap">
+        <thead><tr><th scope="col">Change</th><th scope="col">Pairs</th><th scope="col">Right PASS/FAIL</th></tr></thead>
+        <tbody>
+          <tr><td>Same page captured twice</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>Page scrolled 5 px (alignment)</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A field label renamed</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A field value changed</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A field and its label removed</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A new button added to the toolbar</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A toolbar button moved to the title row</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>A label turned bold</td><td>5</td><td>5 of 5</td></tr>
+          <tr><td>Label colour changed very slightly (#555 to #5f5f5f)</td><td>5</td><td>0 of 5</td></tr>
+          <tr><td>A field border colour changed (#b5c0cc to #8fa0b3)</td><td>5</td><td>0 of 5</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>The other checks</h3>
+      <div class="table-wrap"><table class="table wrap">
+        <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Planted change outlined (a box touches it), of the 40 FAIL pairs</td><td>30 of 40 (75%): 30 of 30 ordinary changes, 0 of 10 tiny ones. 0.03 extra boxes per pair on average.</td></tr>
+          <tr><td>Text read correctly (OCR): the changed words found in Before and After</td><td>19 of 20 (95%)</td></tr>
+          <tr><td>Fields and buttons: the removed, added or moved element found</td><td>14 of 15 (93.3%); no element changes reported on the 10 unchanged pairs</td></tr>
+          <tr><td>Phone photos: right PASS/FAIL (photo setting)</td><td>16 of 16 (100%): 10 of 10 photo-vs-screenshot, 6 of 6 photo-vs-photo</td></tr>
+          <tr><td>Phone photos: screen corners found</td><td>median error 1.5 px on a 1600×1200 photo; 16 of 16 within 1% of the diagonal</td></tr>
+          <tr><td>Screen recordings: first differing step found</td><td>3 of 3</td></tr>
+          <tr><td>Time per comparison (median, headless Chromium)</td><td>414 ms</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Two cases it gets wrong, and why</h3>
+      <figure class="eval-figure">
+        <img src="eval/failures/case-faint-colour.png" alt="Label colour changed very slightly (#555 to #5f5f5f): the area before and after, enlarged 4 times. The difference is barely visible." loading="lazy">
+        <figcaption><strong>Failure 1: Label colour changed very slightly (#555 to #5f5f5f)</strong> (hcm-job-data, faint-colour). The inspector said PASS. The label's colour moved by 10 grey levels at most (7 after the 3×3 blur), well under the threshold T = 25. The threshold is there on purpose: it was set in the 20–35 range recommended for UI screenshots (docs/02-image-diff-pipeline.md) so that font smoothing and anti-aliasing differences between machines or browser versions are not reported. A change this faint is hard for a person to see too; a strict brand-colour check would need a lower threshold for that page (the Sensitivity setting on the Compare screen).</figcaption>
+      </figure>
+      <figure class="eval-figure">
+        <img src="eval/failures/case-thin-border.png" alt="A field border colour changed (#b5c0cc to #8fa0b3): the area before and after, enlarged 4 times. The difference is barely visible." loading="lazy">
+        <figcaption><strong>Failure 2: A field border colour changed (#b5c0cc to #8fa0b3)</strong> (tl-timesheet, border-colour). The inspector said PASS. The border colour changed by up to 38 levels, above T = 25, but the border is only 1 pixel wide. The 3×3 blur that removes rendering noise spreads it over 3 pixels and cuts the difference to 22, just under T. Thin lines are where the blur trades sensitivity for fewer false alarms: with T = 20 for that page the difference (22) would clear the threshold, but the page becomes more sensitive to rendering noise.</figcaption>
+      </figure>
+      <p>Smaller misses: OCR read the removed label "Dept ID" as "DeptID" (hcm-personal-data), so the word check failed although the change was found. The element inventory missed one removed field (fscm-po); the pixel diff still outlined it. On one photo (tl-timesheet, remove-field) the removed field was outlined but the removed label next to it was not, most likely because the photo setting's erosion thins out text strokes. The photos are simulated (tilt, bezel, uneven light, blur, noise, JPEG), not real phone shots, so real photos with glare or moiré will do worse.</p>
+    </section>
+    <!-- EVAL:END -->
 
     <section id="what"><h2>What it does</h2>
       <p>You give it a Before screenshot (the page before an upgrade, patch or customization; also called the baseline) and an After screenshot. It highlights unintended visual changes so a tester does not have to spot them by eye.</p>
@@ -67,6 +169,7 @@
         <dt>OpenCV.js</dt><dd>OpenCV is a well-known library for working with images. OpenCV.js is the version that runs in a web browser. We use it to align, subtract, and find the changed areas. It is included with the app, so nothing is downloaded from another site.</dd>
         <dt>WebAssembly</dt><dd>A compact, fast format that browsers can run next to JavaScript. OpenCV.js is compiled to WebAssembly, which is why comparing two full-page screenshots takes a fraction of a second.</dd>
         <dt>Web Workers</dt><dd>A worker is a second thread in the browser. The heavy image work happens there, so the page stays responsive and the Cancel button always works. If a comparison takes longer than 30 seconds, the worker is restarted.</dd>
+        <dt>Tesseract (OCR)</dt><dd>An open-source text reader with an LSTM neural network, compiled to WebAssembly and run in its own worker. It reads the words inside each change.</dd>
         <dt>IndexedDB</dt><dd>A database built into the browser. It keeps your pages, baselines, ignore zones and saved runs on this device, so they are still there after a refresh. You can inspect it in Chrome DevTools under Application, IndexedDB, <code>erpinspector</code>.</dd>
       </dl>
     </section>
@@ -114,15 +217,17 @@
     </section>
 
     <section id="storage"><h2>Your data and storage</h2>
-      <p>Everything is stored in this browser, in an IndexedDB database called <code>erpinspector</code>. There are no network calls after the page loads, and your screenshots never leave the device.</p>
+      <p>Everything is stored in this browser, in an IndexedDB database called <code>erpinspector</code>. Your screenshots, photos and recordings never leave the device. All program files come from this site: OpenCV.js when the page opens, and the text reader (Tesseract, about 8 MB, cached after the first visit) a moment later. Nothing is sent anywhere.</p>
       <p>To wipe it, open Settings and choose <strong>Reset app data</strong>. If the app says storage is blocked, allow site data for this site in your browser settings, or leave the private window. You can still try an example and compare, but nothing is kept when you close the tab.</p>
     </section>
 
     <section id="limits"><h2>Limits</h2>
       <ul>
         <li>It is a visual check only. It does not test behaviour, calculations or permissions.</li>
-        <li>It needs full-page PNG screenshots captured with the same settings.</li>
-        <li>The demo uses fictional data only ("Demo ERP (fictional)"). Do not load real production screenshots.</li>
+        <li>It works best with full-page PNG screenshots captured with the same settings. Phone photos and screen recordings work, with a less sensitive setting.</li>
+        <li>Very small changes are missed by design: a colour change of about 10 grey levels, or a 1-pixel border colour change (see <a href="#evaluation">How well it works</a>).</li>
+        <li>Read text (OCR) and the field/button inventory are extra evidence. They can be wrong, and they never decide PASS or FAIL.</li>
+        <li>Use screenshots from test environments with test data. Never load production data or real people's personal information; the demo uses fictional data only ("Demo ERP (fictional)").</li>
         <li>The time-saving figures in the business case (about 3 minutes by hand versus about 1 minute) are assumptions for a pilot, not measurements.</li>
       </ul>
     </section>

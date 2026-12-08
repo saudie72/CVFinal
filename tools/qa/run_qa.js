@@ -332,9 +332,11 @@ async function shot15(page, name) { fs.mkdirSync(SHOTS, { recursive: true }); aw
       const post = log.requests.slice(afterReady).map((r) => r.url);
       const rel = post.map((u) => u.replace(ORIGIN, ''));
       const cross = log.requests.filter((r) => !r.url.startsWith(ORIGIN) && !/^(data|blob):/.test(r.url)).map((r) => r.url);
-      const allowed = (u) => /^\/samples\/[a-z0-9-]+_(before|after)\.png$/.test(u) || u === '/samples/manifest.json' || /^(blob|data):/.test(u);
+      // The OCR worker (self-hosted Tesseract) loads once, 1.5 s after OpenCV is ready, by design (js/app.js).
+      const ocrFiles = ['/ocr.worker.js', '/vendor/tesseract/7.0.0/tesseract-core-lstm.wasm.js', '/vendor/tesseract/7.0.0/eng.traineddata'];
+      const allowed = (u) => /^\/samples\/[a-z0-9-]+_(before|after)\.png$/.test(u) || u === '/samples/manifest.json' || /^(blob|data):/.test(u) || ocrFiles.includes(u);
       const unexpected = rel.filter((u) => !allowed(u));
-      rec('5.1', 'after "ready": only the sample PNG fetches the user triggered (walkthrough + 3 x Compare); nothing else', unexpected.length === 0, { initialLoadRequests: loadReqs.length, afterReady: rel });
+      rec('5.1', 'after "ready": only the sample PNG fetches the user triggered (walkthrough + 3 x Compare) and the one-time OCR worker load; nothing else', unexpected.length === 0, { initialLoadRequests: loadReqs.length, afterReady: rel });
       rec('5.2', '0 cross-origin requests during the whole session', cross.length === 0, cross);
       note('5.2a', 'initial load request list (same-origin app files)', loadReqs);
       // idle quiet: 3 s with nothing happening

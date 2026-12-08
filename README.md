@@ -1,6 +1,8 @@
 # ERP Visual Regression Inspector
 
-Compare a page before and after a PeopleSoft update, and see exactly what changed on screen. The app runs entirely in your browser (OpenCV.js on WebAssembly). The demo data is fictional and labelled "Demo ERP (fictional)". Built for the CAI 2840 Computer Vision final.
+Compare a page before and after a PeopleSoft update, and see exactly what changed on screen. The app runs entirely in your browser (OpenCV.js on WebAssembly). The demo data is fictional and labelled "Demo ERP (fictional)". Use screenshots from test environments with test data; never production data. Built for the CAI 2840 Computer Vision final.
+
+**Who it is for:** a PeopleSoft QA tester or test lead who must check hundreds of pages by eye after every PeopleTools patch, PUM image or customization, and sign off that nothing changed by accident. Today that means flipping between two screenshots page after page, and a moved button or cut-off column slips into production. The inspector outlines every change, says what kind of change it is (field removed, button moved, text "Dept ID" → "Department"), and keeps the evidence for sign-off.
 
 It is a **supplemental QA tool, not a replacement for functional or security testing.** A visual diff can show that a field or button appeared or disappeared for the tested role. It does not prove that authorization is correct. See [docs/business-case.md](docs/business-case.md).
 
@@ -21,7 +23,49 @@ It is a **supplemental QA tool, not a replacement for functional or security tes
 - **Four views**: Outlined changes, Side by side, Slide to compare and Heat map.
 - **Evidence and sign-off**: test case ID, ticket, tool version, business unit, role and tester; sign-off is blocked while any change is a Regression; the baseline can be promoted only after sign-off. Export JSON/CSV or print a report.
 - **Reset app data** in Settings: deletes all pages, zones and runs after a confirmation (visible in DevTools → Application → IndexedDB).
+- **Text in each change (OCR)**: each change card reads the words in that area before and after ("Dept ID" became "Department", new text "Print", or "the words did not change; the look did"). Tesseract runs in its own worker (`ocr.worker.js`), self-hosted.
+- **Fields, buttons and tables**: the result lists added, removed, moved or resized fields and buttons, and table column/row counts, from both screenshots (`js/cv/elements.js`).
+- **Phone photo of the screen**: no screenshot tool? Add a JPEG, or **Take a photo of the screen** on a phone. Drag the four corners if needed; it is straightened to the Before size, the lighting is evened out, and it is compared with a less sensitive photo setting (`js/cv/rectify.js`, `js/photo-ui.js`).
+- **Compare recordings** ([recordings.html](recordings.html)): two screen recordings of the same transaction are read frame by frame, steps are paired, and the first step that differs is shown (`js/recording.js`).
 - **[How it works](how-it-works.html)** (including **Who built this** and **Try it with real PeopleSoft screenshots**) and **[Resources](resources.html)** pages.
+
+
+## Computer vision techniques (course labs) and where they live
+
+At least three techniques from all three groups of the CAI 2840 technique menu, each doing real work:
+
+| Technique | Group · lab | What it does in the app | File(s) |
+|---|---|---|---|
+| Pixel arithmetic (`absdiff`), thresholding, masks | A · Labs 01–02 | Before − After, keep differences above T, ignore zones as masks | `js/cv/pipeline.js` |
+| Filtering: Gaussian blur, morphology, Canny | A · Lab 08 | Remove rendering noise; join/clean changes; find field and screen edges | `js/cv/pipeline.js`, `js/cv/elements.js`, `js/cv/rectify.js` |
+| Reading video frame by frame | B · Lab 04 | Find each page (step) in a screen recording and pair the steps | `js/recording.js` |
+| Contours, counting, shape measurement | B · Lab 05 | Numbered change boxes; fields, buttons and table cells; the screen in a photo | `js/cv/pipeline.js`, `js/cv/elements.js`, `js/cv/rectify.js` |
+| Hough transform (lines) | B · Lab 09 | Count table and section rules | `js/cv/elements.js` |
+| Alignment: template matching, ORB + homography, perspective transform | B · Lab 11 | Line up a shifted/zoomed screenshot; straighten a phone photo of a monitor | `js/cv/align.js`, `js/cv/rectify.js` |
+| Text recognition with a deep network (OCR) | C · Lab 19 | Tesseract's LSTM reads the words inside each change | `ocr.worker.js`, `js/ocr-client.js`, `js/extras.js` |
+| SSIM and heat map | A | Similarity score and where the page changed most | `js/cv/ssim.js`, `js/cv/heatmap.js` |
+
+## How well it works (held-out test set)
+
+Full write-up with the confusion table and two failure cases: [How it works → How well it works](how-it-works.html#evaluation). Numbers from `eval/results.json` (2026-12-08):
+
+| Measure | Result |
+|---|---|
+| Right PASS/FAIL on 50 screenshot pairs (5 Demo ERP pages × 10 scripted changes) | **80%** (100% on 40 ordinary changes, 0% on 10 deliberately tiny ones) |
+| False alarms on unchanged / scrolled pages | 0 of 10 |
+| Planted change outlined | 30 of 40 |
+| OCR read the changed words | 19 of 20 |
+| Field/button change found | 14 of 15 |
+| Phone photos (simulated): right PASS/FAIL · median corner error | 16 of 16 · 1.5 px |
+| Screen recordings: first differing step | 3 of 3 |
+
+Failure cases: a label colour change of 10 grey levels (below the threshold T = 25 on purpose) and a 1-pixel border colour change (the 3×3 noise blur lowers its difference from 38 to 22, under T). Rebuild and re-score:
+
+```bash
+python3 tools/serve_netlify.py --port 8106 &
+node tools/eval/build_testset.js && python3 tools/eval/make_photos.py && python3 tools/eval/make_recordings.py
+node tools/eval/run_eval.js && python3 tools/eval/failure_figures.py && node tools/eval/render_section.js
+```
 
 ## How it works
 
@@ -29,7 +73,7 @@ It is a **supplemental QA tool, not a replacement for functional or security tes
 - It runs in a **Web Worker** (`inspector.worker.js`), so the page does not freeze while a comparison runs.
 - It uses **WebAssembly**. Every `cv.Mat` is deleted after use, and a 20-run check kept the heap flat.
 - Your library is stored in **IndexedDB** (database `erpinspector`: pages, ignoreZones, runs, settings). Nothing is uploaded.
-- After the page has loaded there are **no network calls**: no CDN, no analytics, no third-party scripts. Full walk-through: [how-it-works.html](how-it-works.html).
+- **No third-party requests**: no CDN, no analytics, no third-party scripts. All files come from the site itself: OpenCV.js at load, then the OCR worker (Tesseract core + English model, about 8 MB, cached) once, shortly after. Images, photos and recordings never leave the device. Full walk-through: [how-it-works.html](how-it-works.html).
 
 ## Run locally
 
@@ -72,15 +116,16 @@ Sources: [docs/11-netlify-hosting.md](docs/11-netlify-hosting.md), [knowledge/re
 
 ## Verify
 
-The test commands from [CLAUDE.md](CLAUDE.md). The results are from the final QA run in [docs/qa-report.md](docs/qa-report.md), 2026-11-22.
+The test commands from [CLAUDE.md](CLAUDE.md). Results re-run on 2026-12-08 after the final-exam additions (earlier runs: [docs/qa-report.md](docs/qa-report.md)).
 
 | Command | What it checks | Latest result |
 |---|---|---|
-| `node tools/app-smoke/run.js` | The whole app in headless Chromium under the real CSP | 32/32 pass |
+| `node tools/app-smoke/run.js` | The whole app in headless Chromium under the real CSP, now including the photo dialog, OCR text, element panel and Recordings | 106/106 pass (3 runs) |
 | `node tools/cv-test/run.js` | Comparison pipeline on every sample, plus the 20-run leak check | 22/22 pairs as expected; 1,920/1,920 Mats freed; heap flat |
 | `node tools/worker-test/run.js` | Worker and client: readiness, watchdog, heap, CSP | Exit 0, all green |
 | `node tools/db-test/run.js` | `js/db.js`: CRUD, blocked upgrade, reset with other tabs open | 32/32 pass |
-| `node tools/qa/run_qa.js` | Final real-browser QA | 94 of 95 pass. QA-001 (a table that overflows at 375 px on How it works) was open at the QA run. The code now wraps that table, but the retest is not yet recorded |
+| `node tools/qa/run_qa.js` | Final real-browser QA | 231/231 pass (10.3.375, the phone header links, also failed on `main` before this change and is now fixed) |
+| `node tools/eval/run_eval.js` | The held-out evaluation set (screenshots, photos, recordings) | See "How well it works" above; `eval/results.json` |
 | `python3 tools/privacy_audit.py` | No real data, logos, third-party hosts or network calls | Clean: 0 findings, 4 known warnings |
 | `python3 tools/contrast_check.py` | WCAG contrast of every text and background pair | 208/208 pass |
 | `python3 tools/validate_evidence.py` | Evidence JSON against the evidence standard | Exported run is VALID |
@@ -93,11 +138,15 @@ The test commands from [CLAUDE.md](CLAUDE.md). The results are from the final QA
 ├── index.html              the app: Library, Compare, Result, History, Settings
 ├── how-it-works.html       walk-through of the method
 ├── resources.html          links and references
+├── recordings.html         compare two screen recordings
 ├── inspector.worker.js     Web Worker that loads OpenCV.js once
-├── js/                     app, database, worker client, views, hints, report
-│   └── cv/                 align, SSIM, heatmap and pipeline (compare())
+├── ocr.worker.js           Web Worker that reads text (Tesseract, self-hosted)
+├── js/                     app, database, worker/OCR clients, views, photo dialog, recordings
+│   └── cv/                 align, SSIM, heatmap, elements, rectify and pipeline (compare())
 ├── css/app.css             design tokens and styles
 ├── vendor/opencv/4.13.0/   self-hosted OpenCV.js (sha256 pinned)
+├── vendor/tesseract/7.0.0/ self-hosted Tesseract core + English model (sha256 pinned, Apache-2.0)
+├── eval/                   held-out test set (pairs, photos, recordings), results.json, failure pictures
 ├── samples/                8 before/after pairs (PNG) and manifest.json
 ├── demo-erp/               fictional ERP pages that produced the samples
 ├── netlify.toml            publish ".", no build, headers and cache rules
@@ -175,4 +224,7 @@ After the owner tried the live app ("not user friendly … what does *Region 1 o
 - **Alignment:** handles shifts and simple resizes. A 1.1x zoom capture is a documented limit, and it is flagged as a capture artifact rather than fixed.
 - **Hint rules:** tuned on the 8 demo samples only. Not yet checked on real screens.
 - **Authorization:** a visual diff cannot prove that access control is correct. Role tests are needed (see [docs/erp/security-scenarios.md](docs/erp/security-scenarios.md)).
-- **Data:** fictional data only. Do not load real screenshots.
+- **Data:** the demo and test set are fictional. Use test-environment screenshots with test data; never production data or real people's personal information.
+- **Small changes:** a colour change of ~10 grey levels or a 1-pixel border colour change are missed at the default sensitivity (see the evaluation).
+- **OCR and the element inventory** are extra evidence and can be wrong; they never decide PASS/FAIL.
+- **Photos and recordings** are less exact than screenshots; the photo test set is simulated, so real photos with glare or moiré will do worse.

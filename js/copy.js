@@ -24,7 +24,7 @@ export const copy = {
     'error-timeout': { title: 'That took too long', body: 'Comparison took too long and was restarted. Try again, or reduce the screenshot size.', primary: 'Try again' },
   },
   errors: {
-    notPng: "That file isn't a PNG image. Capture a full-page PNG (Chrome DevTools, Capture full size screenshot) and try again.",
+    notPng: "That file isn't an image. Use a full-page PNG screenshot (Chrome DevTools, Capture full size screenshot) or a phone photo of the screen.",
     noBaseline: 'Add a Before screenshot for this page first.',
     undecodable: "That image couldn't be read. Try capturing it again as a PNG.",
     sizes: (a, b) => `These screenshots are very different sizes (${a} vs ${b}). Capture both at 100% zoom.`,

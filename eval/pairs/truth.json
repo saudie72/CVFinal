@@ -1,0 +1,1027 @@
+[
+ {
+  "id": "tl-timesheet__identical",
+  "page": "tl-timesheet",
+  "mutation": "identical",
+  "title": "Same page captured twice",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__scrolled",
+  "page": "tl-timesheet",
+  "mutation": "scrolled",
+  "title": "Page scrolled 5 px (alignment)",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__rename-label",
+  "page": "tl-timesheet",
+  "mutation": "rename-label",
+  "title": "A field label renamed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 426,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "EmplID",
+   "after": "EmplID Code"
+  },
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__value-change",
+  "page": "tl-timesheet",
+  "mutation": "value-change",
+  "title": "A field value changed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 586,
+    "y": 143,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "000123",
+   "after": "300123"
+  },
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__remove-field",
+  "page": "tl-timesheet",
+  "mutation": "remove-field",
+  "title": "A field and its label removed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 203,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 586,
+    "y": 203,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Reported Status",
+   "after": ""
+  },
+  "element": {
+   "type": "field",
+   "change": "removed"
+  }
+ },
+ {
+  "id": "tl-timesheet__add-button",
+  "page": "tl-timesheet",
+  "mutation": "add-button",
+  "title": "A new button added to the toolbar",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 434,
+    "y": 241,
+    "w": 57,
+    "h": 27
+   }
+  ],
+  "text": {
+   "before": "",
+   "after": "Print"
+  },
+  "element": {
+   "type": "button",
+   "change": "added"
+  }
+ },
+ {
+  "id": "tl-timesheet__move-button",
+  "page": "tl-timesheet",
+  "mutation": "move-button",
+  "title": "A toolbar button moved to the title row",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 350,
+    "y": 241,
+    "w": 76,
+    "h": 27
+   },
+   {
+    "x": 1274,
+    "y": 71,
+    "w": 76,
+    "h": 27
+   }
+  ],
+  "text": null,
+  "element": {
+   "type": "button",
+   "change": "moved"
+  }
+ },
+ {
+  "id": "tl-timesheet__bold-label",
+  "page": "tl-timesheet",
+  "mutation": "bold-label",
+  "title": "A label turned bold",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__faint-colour",
+  "page": "tl-timesheet",
+  "mutation": "faint-colour",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 173,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "tl-timesheet__border-colour",
+  "page": "tl-timesheet",
+  "mutation": "border-colour",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 176,
+    "y": 143,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__identical",
+  "page": "hcm-job-data",
+  "mutation": "identical",
+  "title": "Same page captured twice",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__scrolled",
+  "page": "hcm-job-data",
+  "mutation": "scrolled",
+  "title": "Page scrolled 5 px (alignment)",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__rename-label",
+  "page": "hcm-job-data",
+  "mutation": "rename-label",
+  "title": "A field label renamed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 175,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 16,
+    "y": 175,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Name",
+   "after": "Name Code"
+  },
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__value-change",
+  "page": "hcm-job-data",
+  "mutation": "value-change",
+  "title": "A field value changed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 586,
+    "y": 145,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "0",
+   "after": "3"
+  },
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__remove-field",
+  "page": "hcm-job-data",
+  "mutation": "remove-field",
+  "title": "A field and its label removed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 435,
+    "y": 571,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 595,
+    "y": 571,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Comp Rate",
+   "after": ""
+  },
+  "element": {
+   "type": "field",
+   "change": "removed"
+  }
+ },
+ {
+  "id": "hcm-job-data__add-button",
+  "page": "hcm-job-data",
+  "mutation": "add-button",
+  "title": "A new button added to the toolbar",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 603,
+    "y": 648,
+    "w": 57,
+    "h": 27
+   }
+  ],
+  "text": {
+   "before": "",
+   "after": "Print"
+  },
+  "element": {
+   "type": "button",
+   "change": "added"
+  }
+ },
+ {
+  "id": "hcm-job-data__move-button",
+  "page": "hcm-job-data",
+  "mutation": "move-button",
+  "title": "A toolbar button moved to the title row",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 520,
+    "y": 648,
+    "w": 76,
+    "h": 27
+   },
+   {
+    "x": 1274,
+    "y": 70,
+    "w": 76,
+    "h": 28
+   }
+  ],
+  "text": null,
+  "element": {
+   "type": "button",
+   "change": "moved"
+  }
+ },
+ {
+  "id": "hcm-job-data__bold-label",
+  "page": "hcm-job-data",
+  "mutation": "bold-label",
+  "title": "A label turned bold",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 145,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__faint-colour",
+  "page": "hcm-job-data",
+  "mutation": "faint-colour",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 175,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-job-data__border-colour",
+  "page": "hcm-job-data",
+  "mutation": "border-colour",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 595,
+    "y": 241,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__identical",
+  "page": "hcm-personal-data",
+  "mutation": "identical",
+  "title": "Same page captured twice",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__scrolled",
+  "page": "hcm-personal-data",
+  "mutation": "scrolled",
+  "title": "Page scrolled 5 px (alignment)",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__rename-label",
+  "page": "hcm-personal-data",
+  "mutation": "rename-label",
+  "title": "A field label renamed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 435,
+    "y": 211,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 435,
+    "y": 211,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Date of Birth",
+   "after": "Date of Birth Code"
+  },
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__value-change",
+  "page": "hcm-personal-data",
+  "mutation": "value-change",
+  "title": "A field value changed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 176,
+    "y": 145,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "000123",
+   "after": "300123"
+  },
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__remove-field",
+  "page": "hcm-personal-data",
+  "mutation": "remove-field",
+  "title": "A field and its label removed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 25,
+    "y": 633,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 185,
+    "y": 633,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Dept ID",
+   "after": ""
+  },
+  "element": {
+   "type": "field",
+   "change": "removed"
+  }
+ },
+ {
+  "id": "hcm-personal-data__add-button",
+  "page": "hcm-personal-data",
+  "mutation": "add-button",
+  "title": "A new button added to the toolbar",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 499,
+    "y": 710,
+    "w": 57,
+    "h": 27
+   }
+  ],
+  "text": {
+   "before": "",
+   "after": "Print"
+  },
+  "element": {
+   "type": "button",
+   "change": "added"
+  }
+ },
+ {
+  "id": "hcm-personal-data__move-button",
+  "page": "hcm-personal-data",
+  "mutation": "move-button",
+  "title": "A toolbar button moved to the title row",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 375,
+    "y": 710,
+    "w": 116,
+    "h": 27
+   },
+   {
+    "x": 1234,
+    "y": 71,
+    "w": 116,
+    "h": 27
+   }
+  ],
+  "text": null,
+  "element": {
+   "type": "button",
+   "change": "moved"
+  }
+ },
+ {
+  "id": "hcm-personal-data__bold-label",
+  "page": "hcm-personal-data",
+  "mutation": "bold-label",
+  "title": "A label turned bold",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 25,
+    "y": 211,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__faint-colour",
+  "page": "hcm-personal-data",
+  "mutation": "faint-colour",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 25,
+    "y": 241,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "hcm-personal-data__border-colour",
+  "page": "hcm-personal-data",
+  "mutation": "border-colour",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 185,
+    "y": 241,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__identical",
+  "page": "fscm-voucher",
+  "mutation": "identical",
+  "title": "Same page captured twice",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__scrolled",
+  "page": "fscm-voucher",
+  "mutation": "scrolled",
+  "title": "Page scrolled 5 px (alignment)",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__rename-label",
+  "page": "fscm-voucher",
+  "mutation": "rename-label",
+  "title": "A field label renamed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 426,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Voucher ID",
+   "after": "Voucher ID Code"
+  },
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__value-change",
+  "page": "fscm-voucher",
+  "mutation": "value-change",
+  "title": "A field value changed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 185,
+    "y": 239,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "INV-2026-0418",
+   "after": "INV-5026-0418"
+  },
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__remove-field",
+  "page": "fscm-voucher",
+  "mutation": "remove-field",
+  "title": "A field and its label removed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 25,
+    "y": 299,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 185,
+    "y": 299,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Gross Invoice Amount",
+   "after": ""
+  },
+  "element": {
+   "type": "field",
+   "change": "removed"
+  }
+ },
+ {
+  "id": "fscm-voucher__add-button",
+  "page": "fscm-voucher",
+  "mutation": "add-button",
+  "title": "A new button added to the toolbar",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 436,
+    "y": 536,
+    "w": 57,
+    "h": 27
+   }
+  ],
+  "text": {
+   "before": "",
+   "after": "Print"
+  },
+  "element": {
+   "type": "button",
+   "change": "added"
+  }
+ },
+ {
+  "id": "fscm-voucher__move-button",
+  "page": "fscm-voucher",
+  "mutation": "move-button",
+  "title": "A toolbar button moved to the title row",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 375,
+    "y": 536,
+    "w": 53,
+    "h": 27
+   },
+   {
+    "x": 1297,
+    "y": 71,
+    "w": 53,
+    "h": 27
+   }
+  ],
+  "text": null,
+  "element": {
+   "type": "button",
+   "change": "moved"
+  }
+ },
+ {
+  "id": "fscm-voucher__bold-label",
+  "page": "fscm-voucher",
+  "mutation": "bold-label",
+  "title": "A label turned bold",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__faint-colour",
+  "page": "fscm-voucher",
+  "mutation": "faint-colour",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 173,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-voucher__border-colour",
+  "page": "fscm-voucher",
+  "mutation": "border-colour",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 176,
+    "y": 143,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-po__identical",
+  "page": "fscm-po",
+  "mutation": "identical",
+  "title": "Same page captured twice",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-po__scrolled",
+  "page": "fscm-po",
+  "mutation": "scrolled",
+  "title": "Page scrolled 5 px (alignment)",
+  "expect": "PASS",
+  "hard": false,
+  "boxes": [],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-po__rename-label",
+  "page": "fscm-po",
+  "mutation": "rename-label",
+  "title": "A field label renamed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 173,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 16,
+    "y": 173,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "PO Date",
+   "after": "PO Date Code"
+  },
+  "element": null
+ },
+ {
+  "id": "fscm-po__value-change",
+  "page": "fscm-po",
+  "mutation": "value-change",
+  "title": "A field value changed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 586,
+    "y": 143,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "0000001042",
+   "after": "3000001042"
+  },
+  "element": null
+ },
+ {
+  "id": "fscm-po__remove-field",
+  "page": "fscm-po",
+  "mutation": "remove-field",
+  "title": "A field and its label removed",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 16,
+    "y": 235,
+    "w": 150,
+    "h": 24
+   },
+   {
+    "x": 176,
+    "y": 235,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": {
+   "before": "Vendor",
+   "after": ""
+  },
+  "element": {
+   "type": "field",
+   "change": "removed"
+  }
+ },
+ {
+  "id": "fscm-po__add-button",
+  "page": "fscm-po",
+  "mutation": "add-button",
+  "title": "A new button added to the toolbar",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 436,
+    "y": 453,
+    "w": 57,
+    "h": 27
+   }
+  ],
+  "text": {
+   "before": "",
+   "after": "Print"
+  },
+  "element": {
+   "type": "button",
+   "change": "added"
+  }
+ },
+ {
+  "id": "fscm-po__move-button",
+  "page": "fscm-po",
+  "mutation": "move-button",
+  "title": "A toolbar button moved to the title row",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 375,
+    "y": 453,
+    "w": 53,
+    "h": 27
+   },
+   {
+    "x": 1297,
+    "y": 71,
+    "w": 53,
+    "h": 27
+   }
+  ],
+  "text": null,
+  "element": {
+   "type": "button",
+   "change": "moved"
+  }
+ },
+ {
+  "id": "fscm-po__bold-label",
+  "page": "fscm-po",
+  "mutation": "bold-label",
+  "title": "A label turned bold",
+  "expect": "FAIL",
+  "hard": false,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 143,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-po__faint-colour",
+  "page": "fscm-po",
+  "mutation": "faint-colour",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 426,
+    "y": 173,
+    "w": 150,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ },
+ {
+  "id": "fscm-po__border-colour",
+  "page": "fscm-po",
+  "mutation": "border-colour",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "expect": "FAIL",
+  "hard": true,
+  "boxes": [
+   {
+    "x": 586,
+    "y": 143,
+    "w": 240,
+    "h": 24
+   }
+  ],
+  "text": null,
+  "element": null
+ }
+]

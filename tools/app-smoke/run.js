@@ -24,6 +24,7 @@ const check = (n, ok, d) => { out.push(ok); console.log((ok ? 'PASS ' : 'FAIL ')
   check('start: purpose line is the owner sentence', /^Compare a page before and after a PeopleSoft update/.test(await page.textContent('#start-purpose')));
   check('start: "Start the walkthrough" button is primary and present', (await page.textContent('#btn-start-tour')).trim() === 'Start the walkthrough');
   check('nav: Getting started first, then My pages, Settings, How it works, Resources', JSON.stringify(await page.locator('.app-nav li:not([hidden])').allInnerTexts()) === JSON.stringify(['Getting started', 'My pages', 'Settings', 'How it works', 'Resources']));
+  check('Getting started links to Compare recordings', await page.isVisible('#start-recordings a[href="recordings.html"]'));
   check('start: primary button of the example row is "Open example"', (await page.textContent('#btn-load-sample')).trim() === 'Open example');
   const manifestS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'samples', 'manifest.json'), 'utf8'));
   check('UX-9: #example-select visible, Timesheet selected by default', await page.isVisible('#example-select') && await page.$eval('#example-select', e => e.selectedOptions[0].textContent) === 'Timesheet');
@@ -44,6 +45,7 @@ const check = (n, ok, d) => { out.push(ok); console.log((ok ? 'PASS ' : 'FAIL ')
   check('UX-9: no example picker on My pages; empty sentence + link to Getting started', await page.locator('#screen-library #example-select').count() === 0 && /^No pages yet\. Choose a PeopleSoft page above/.test((await page.textContent('#pages-empty')).trim()) && await page.isVisible('#link-try-example'));
   check('UX-9: action button hidden while "All modules"', await page.isHidden('#btn-new-page'));
   await page.selectOption('#ps-page', { index: 1 });
+  await page.waitForSelector('#btn-new-page:visible', { timeout: 5000 }).catch(() => {});   // the change handler is async
   const chosen = await page.$eval('#ps-page', e => e.value);
   check('UX-9: choosing a page shows "Add before & after screenshots"', await page.isVisible('#btn-new-page') && (await page.textContent('#btn-new-page')).trim() === 'Add before & after screenshots');
   await page.click('#btn-new-page');
@@ -317,6 +319,36 @@ const check = (n, ok, d) => { out.push(ok); console.log((ok ? 'PASS ' : 'FAIL ')
   await page.click('#page-list > li:has-text("Employee job record") .page-open');
   await page.waitForFunction(() => location.hash === '#/compare');
   check('PS subtitle on compare for a demo page', /Workforce Administration – Job Data/.test(await page.textContent('#compare-page-name')), await page.textContent('#compare-page-name'));
+
+  // --- Final-project additions: photo of the screen (straightened), OCR text and element inventory on the
+  // result, and the Recordings page.
+  const photo = path.join(__dirname, '..', '..', 'eval', 'photos', 'hcm-job-data__identical__after-photo_after.jpg');
+  await page.setInputFiles('#candidate-file', photo);
+  await page.waitForSelector('#photo-dialog[open]', { timeout: 30000 });
+  await page.waitForFunction(() => /corners/.test(document.getElementById('photo-status').textContent), null, { timeout: 30000 }).catch(async () => console.log('photo-status:', await page.textContent('#photo-status'), await page.evaluate(() => document.getElementById('photo-dialog').open)));
+  check('PHOTO: a JPEG opens the straighten dialog with four corner handles', await page.locator('#photo-dialog .photo-handle').count() === 4);
+  await page.click('#photo-dialog button[value=ok]');
+  await page.waitForFunction(() => !document.getElementById('candidate-thumb').hidden, null, { timeout: 30000 });
+  check('PHOTO: straightened photo becomes the After screenshot, marked as a photo', await page.isVisible('#candidate-photo-note'));
+  await page.click('#btn-compare');
+  await page.waitForFunction(() => /^result-/.test(document.getElementById('main').dataset.state), null, { timeout: 60000 });
+  check('PHOTO: photo of the unchanged page compares as PASS with the photo setting', await page.evaluate(() => document.getElementById('main').dataset.state) === 'result-pass', await page.evaluate(() => document.getElementById('main').dataset.state));
+
+  await page.evaluate(() => { location.hash = '#/start'; }); await page.waitForTimeout(300);
+  await page.selectOption('#example-select', { label: 'Personal details' });
+  await page.click('#btn-load-sample');
+  await page.waitForFunction(() => /^result-/.test(document.getElementById('main').dataset.state), null, { timeout: 60000 });
+  await page.waitForFunction(() => [...document.querySelectorAll('.region-text')].length && ![...document.querySelectorAll('.region-text')].some(x => x.dataset.state === 'reading'), null, { timeout: 60000 });
+  const texts = await page.$$eval('.region-text', ps => ps.map(p => p.textContent));
+  check('OCR: the renamed label is read ("Dept ID" became "Department")', texts.some(t => /Dept ID.*became.*Department/.test(t)), texts);
+  check('OCR: link colour changes say the words did not change', texts.filter(t => /did not change/.test(t)).length >= 2, texts);
+  check('ELEMENTS: panel shown with a summary', await page.isVisible('#elements-panel') && (await page.textContent('#elements-summary')).length > 10);
+
+  await page.goto('http://localhost:8106/recordings.html');
+  await page.waitForFunction(() => document.getElementById('status-pill').dataset.state === 'ready', null, { timeout: 60000 });
+  await page.click('#rec-load-example');
+  await page.waitForSelector('#rec-result:not([hidden])', { timeout: 120000 });
+  check('RECORDINGS: example finds the first difference at step 3 of 4', /first differ at step 3 of 4/.test(await page.textContent('#rec-summary')), await page.textContent('#rec-summary'));
 
   const external = requests.filter(u => !u.startsWith('http://localhost:8106/') && !u.startsWith('data:') && !u.startsWith('blob:'));
   check('no external requests', external.length === 0, external);
