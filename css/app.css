@@ -1,4 +1,6 @@
 /* ERP Visual Regression Inspector - app.css (Sable)
+   Theme v2 "Harbor" (Dec 2026): teal accent, slate text, cool-grey canvas, tighter radii, a teal
+   band on the header and teal section rules. Tokens only change colours; layouts are unchanged.
    Liquid-Glass-inspired, web edition. Rules that govern everything below:
    - Glass is for CHROME only: header, tabs toolbar, status pill, notices, undo bar, dialogs.
      Screenshots / canvases always sit on an opaque surface (--viewer). Source: knowledge/ui-designer-apple-liquid-glass/docs/01.
@@ -10,9 +12,9 @@
 /* ============================== 1. TOKENS ============================== */
 :root {
   /* @tokens light */
-  --canvas: #f2f2f7;
+  --canvas: #edf2f3;
   --panel: #ffffff;
-  --panel-2: #f7f7fa;
+  --panel-2: #f3f7f7;
   --viewer: #ffffff;
   --control-bg: #ffffff;
   --field-bg: #ffffff;
@@ -21,23 +23,23 @@
   --glass-edge: rgba(0,0,0,.12);
   --pill-bg: rgba(255,255,255,.55);
   --hover: rgba(120,120,128,.16);
-  --text: #1d1d1f;
-  --text-2: #5c5c62;
-  --accent: #005bb5;
-  --accent-bg: #0066cc;
-  --accent-soft: #e8f1fb;
+  --text: #13212b;
+  --text-2: #4f5d68;
+  --accent: #0a6a6a;
+  --accent-bg: #0b7373;
+  --accent-soft: #e1f2f0;
   --on-accent: #ffffff;
-  --focus: #005bb5;
+  --focus: #0a6a6a;
   --pass: #007a33;
   --fail: #c4142b;
   --warn: #a84700;
   --pass-bg: #e6f4ea;
   --fail-bg: #fdecee;
   --warn-bg: #fff3e0;
-  --region: #e9152d;
+  --region: #e5132b;
   --on-region: #ffffff;
-  --border: #c7c7cc;
-  --border-strong: #737378;
+  --border: #c2cdd2;
+  --border-strong: #68757e;
   /* @end */
 
   --glass-blur: saturate(180%) blur(20px);
@@ -45,7 +47,7 @@
   --scrim: rgba(0,0,0,.4);
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Inter, system-ui, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --radius-lg: 22px; --radius-md: 14px; --radius-sm: 10px;
+  --radius-lg: 16px; --radius-md: 10px; --radius-sm: 7px;
   --gutter: 16px;
   --target: 44px;
   --ease: 180ms ease;
@@ -64,24 +66,24 @@
 @media (prefers-color-scheme: dark) {
   :root {
     /* @tokens dark */
-    --canvas: #000000;
-    --panel: #1c1c1e;
-    --panel-2: #2c2c2e;
-    --viewer: #1c1c1e;
-    --control-bg: #2c2c2e;
-    --field-bg: #2c2c2e;
-    --glass-bg: rgba(28,28,30,.85);
+    --canvas: #091116;
+    --panel: #121c22;
+    --panel-2: #1a262d;
+    --viewer: #121c22;
+    --control-bg: #1a262d;
+    --field-bg: #1a262d;
+    --glass-bg: rgba(18,28,34,.85);
     --glass-border: rgba(255,255,255,.14);
     --glass-edge: rgba(255,255,255,.1);
     --pill-bg: rgba(255,255,255,.08);
     --hover: rgba(235,235,245,.16);
-    --text: #f5f5f7;
-    --text-2: #aeaeb2;
-    --accent: #69b3ff;
-    --accent-bg: #4da3ff;
-    --accent-soft: #0f2a47;
-    --on-accent: #001a33;
-    --focus: #6cb4ff;
+    --text: #eef4f5;
+    --text-2: #a7b4ba;
+    --accent: #5cd1c6;
+    --accent-bg: #3cc0b4;
+    --accent-soft: #0c2e2c;
+    --on-accent: #00201d;
+    --focus: #5cd1c6;
     --pass: #4ad968;
     --fail: #ff7a7e;
     --warn: #ff9f0a;
@@ -90,8 +92,8 @@
     --warn-bg: #33210a;
     --region: #ff6165;
     --on-region: #000000;
-    --border: #38383a;
-    --border-strong: #8e8e93;
+    --border: #2f3d45;
+    --border-strong: #86959c;
     /* @end */
     --shadow: 0 8px 30px rgba(0,0,0,.5);
     --scrim: rgba(0,0,0,.6);
@@ -1330,3 +1332,12 @@ dialog::backdrop { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px
   .app-nav ul { flex-wrap: wrap; width: auto; min-width: 0; row-gap: .1rem; }
   .app-nav a { padding: 0 .6rem; }
 }
+
+
+/* ============================== Theme v2 "Harbor" (Dec 2026) ============================== */
+.app-header { border-top: 4px solid var(--accent-bg); border-radius: 14px; }
+main h1 { letter-spacing: -.02em; }
+main h2 { padding-bottom: .25rem; border-bottom: 2px solid var(--accent-soft); }
+.panel, .home-section, .elements { border-top: 3px solid var(--accent-bg); }
+.btn-primary { box-shadow: 0 2px 0 rgba(0,0,0,.12); }
+body { background-image: linear-gradient(180deg, var(--accent-soft) 0, var(--canvas) 320px); background-repeat: no-repeat; }

@@ -1,8 +1,8 @@
 {
- "date": "2026-12-08T15:00:12.862Z",
+ "date": "2026-12-10T12:26:30.029Z",
  "chromium": "158.0.8127.88",
  "node": "v22.23.5",
- "seconds": 269,
+ "seconds": 272,
  "passed": 231,
  "failed": 0,
  "results": [
@@ -239,7 +239,7 @@
      "runs": 0,
      "settings": 2
     },
-    "library": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 8 Dec 2026, 09:55 No results yet. Co"
+    "library": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 10 Dec 2026, 07:22 No results yet. C"
    }
   },
   {
@@ -307,7 +307,7 @@
    "id": "3.3",
    "name": "library lists the page after reload",
    "ok": true,
-   "evidence": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 8 Dec 2026, 09:5"
+   "evidence": "Timesheet Example Time & Labor – Timesheet Time and labor · Before screenshot added 10 Dec 2026, 07:"
   },
   {
    "id": "3.4",
@@ -315,7 +315,7 @@
    "ok": true,
    "evidence": {
     "rows": 1,
-    "text": "8 Dec 2026, 09:56 FAIL 2 VR-TL-01Not signed off View Delete"
+    "text": "10 Dec 2026, 07:22 FAIL 2 VR-TL-01Not signed off View Delete"
    }
   },
   {
@@ -465,7 +465,7 @@
     "afterReady": [
      "/samples/tl-timesheet_before.png",
      "/samples/tl-timesheet_after.png",
-     "blob:/8f5e7b2d-838b-43b4-bc9f-756ca8c7754e",
+     "blob:/5c0d804a-23a1-4566-9c21-ce4da950368e",
      "/ocr.worker.js",
      "/vendor/tesseract/7.0.0/tesseract-core-lstm.wasm.js",
      "/vendor/tesseract/7.0.0/eng.traineddata"
@@ -540,7 +540,7 @@
    "name": "offline compare made no new network request (a blob: URL for the thumbnail is in-memory, not network)",
    "ok": true,
    "evidence": [
-    "blob:http://localhost:8107/f768826d-ed39-4a8c-bb0a-1caba71591a5"
+    "blob:http://localhost:8107/d2bd4448-8e21-4123-9531-2e12256f86fd"
    ]
   },
   {
@@ -562,7 +562,7 @@
      "h1": "Timesheet (Time & Labor)",
      "tables": 3,
      "canvases": 3,
-     "text": 572
+     "text": 573
     },
     "vis": {
      "reportDisplay": "block",
@@ -570,9 +570,9 @@
      "headerDisplay": "none",
      "mainDisplay": "none"
     },
-    "pdfBytes": 139596,
+    "pdfBytes": 138992,
     "pdfPages": 2,
-    "pdfTextHead": "Timesheet (Time & Labor) FAIL · 8 Dec 2026, 09:56 Test case ID Ticket / change ID PeopleSoft version or update image Business unit Role Environment Tester Reviewer Sign-off Not signed off Boxes view C"
+    "pdfTextHead": "Timesheet (Time & Labor) FAIL · 10 Dec 2026, 07:22 Test case ID Ticket / change ID PeopleSoft version or update image Business unit Role Environment Tester Reviewer Sign-off Not signed off Boxes view "
    }
   },
   {
@@ -585,7 +585,7 @@
      "h1": "Timesheet (Time & Labor)",
      "tables": 3,
      "canvases": 3,
-     "text": 572
+     "text": 573
     },
     "vis": {
      "reportDisplay": "block",
@@ -600,7 +600,7 @@
    "name": "page.pdf() produces a non-empty PDF whose text contains the report headings",
    "ok": true,
    "evidence": {
-    "bytes": 139596,
+    "bytes": 138992,
     "hasChangesHeading": true,
     "hasDisclaimer": true
    }
@@ -618,38 +618,38 @@
    "evidence": {
     "runs": [
      {
-      "ms": 1222,
-      "maxGap": 67,
-      "gaps": 61,
-      "longtasks": []
-     },
-     {
-      "ms": 1067,
+      "ms": 1344,
       "maxGap": 50,
-      "gaps": 57,
+      "gaps": 69,
       "longtasks": []
      },
      {
-      "ms": 1239,
-      "maxGap": 67,
-      "gaps": 61,
-      "longtasks": []
-     },
-     {
-      "ms": 1024,
+      "ms": 1147,
       "maxGap": 50,
-      "gaps": 50,
+      "gaps": 62,
       "longtasks": []
      },
      {
-      "ms": 1100,
-      "maxGap": 83,
-      "gaps": 52,
+      "ms": 1234,
+      "maxGap": 33,
+      "gaps": 67,
+      "longtasks": []
+     },
+     {
+      "ms": 915,
+      "maxGap": 67,
+      "gaps": 46,
+      "longtasks": []
+     },
+     {
+      "ms": 1139,
+      "maxGap": 33,
+      "gaps": 62,
       "longtasks": []
      }
     ],
     "loadSample": {
-     "maxGap": 67,
+     "maxGap": 50,
      "longtasks": []
     }
    }
@@ -659,7 +659,7 @@
    "name": "main thread stays responsive during Compare: max requestAnimationFrame gap < 100 ms over 5 compares",
    "ok": true,
    "evidence": {
-    "maxGapMs": 83
+    "maxGapMs": 67
    }
   },
   {
@@ -860,8 +860,8 @@
    "name": "decision announcements (\"Region N marked Expected. K of M reviewed.\")",
    "ok": true,
    "evidence": [
-    "Opening Timesheet…",
     "Comparison finished. FAIL, 2 changes found, 8.3 percent of the page changed.",
+    "Change 1 marked Expected. 1 of 2 decided.",
     "Change 2 marked Expected. 2 of 2 decided. Every change is decided. Next: save the result (you will be asked for the test case, ticket, PeopleSoft version and your initials)."
    ]
   },
@@ -886,7 +886,7 @@
    "id": "9.11",
    "name": "keyboard-only sign-off completes (\"Signed off by QA\"; primary action was \"signoff\")",
    "ok": true,
-   "evidence": "Signed off by QAQA on 8 Dec 2026, 09:57."
+   "evidence": "Signed off by QAQA on 10 Dec 2026, 07:23."
   },
   {
    "id": "9.12",
@@ -1059,7 +1059,7 @@
    "id": "11.4e",
    "name": "after sign off, Promote is enabled (and is now the primary button) and the signed-off line shows",
    "ok": true,
-   "evidence": "Signed off by QA on 8 Dec 2026, 09:57."
+   "evidence": "Signed off by QA on 10 Dec 2026, 07:23."
   },
   {
    "id": "11.6a",
@@ -1195,7 +1195,7 @@
     ],
     "tourVisible": false,
     "tourAgain": false,
-    "walkBottom": 438,
+    "walkBottom": 449,
     "vh": 900,
     "pill": "Ready",
     "introOpen": false,
@@ -1246,7 +1246,7 @@
     ],
     "tourVisible": false,
     "tourAgain": false,
-    "walkBottom": 438,
+    "walkBottom": 449,
     "vh": 900,
     "pill": "Ready",
     "introOpen": false,
@@ -1449,9 +1449,9 @@
      0
     ],
     "hashes": [
-     -672795369,
-     485033416,
-     -672795369
+     -1845354840,
+     -1739685389,
+     -1845354840
     ]
    }
   },
@@ -1622,7 +1622,7 @@
      "Sign-off",
      "Actions"
     ],
-    "row": "8 Dec 2026, 09:58 FAIL 2 VR-TL-01 Not signed off View Delete",
+    "row": "10 Dec 2026, 07:24 FAIL 2 VR-TL-01 Not signed off View Delete",
     "nav": [
      "Getting started",
      "My pages",
@@ -2030,12 +2030,12 @@
    "name": "Getting started at 375-light: no horizontal scroll, \"Start the walkthrough\" is above the fold (no scrolling) and at least 44 px tall, \"Open example\" is 44 px tall, colour scheme honoured",
    "ok": true,
    "evidence": {
-    "btnTop": 564,
-    "btnBottom": 608,
+    "btnTop": 575,
+    "btnBottom": 619,
     "btnH": 44,
     "btnW": 198,
     "secH": 48,
-    "h1Bottom": 222,
+    "h1Bottom": 225,
     "vh": 812,
     "scheme": "light"
    }
@@ -2066,8 +2066,8 @@
     "visibleH": 225,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 127,
-    "panelTop": 685,
+    "panelH": 135,
+    "panelTop": 677,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2080,42 +2080,42 @@
    "evidence": {
     "tall": true,
     "bottomBar": true,
-    "free": 634,
+    "free": 626,
     "card": {
      "found": true,
-     "top": 166,
+     "top": 169,
      "targetH": 1530,
-     "visibleH": 646,
-     "coveredH": 178,
-     "coveredFrac": 0.28,
-     "panelH": 178,
-     "panelTop": 634,
+     "visibleH": 643,
+     "coveredH": 186,
+     "coveredFrac": 0.29,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
     },
     "title": {
      "found": true,
-     "top": 184,
+     "top": 187,
      "targetH": 44,
      "visibleH": 44,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 178,
-     "panelTop": 634,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
     },
     "crops": {
      "found": true,
-     "top": 368,
+     "top": 371,
      "targetH": 243,
      "visibleH": 243,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 178,
-     "panelTop": 634,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
@@ -2128,13 +2128,13 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 368,
+    "top": 371,
     "targetH": 243,
     "visibleH": 243,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 178,
-    "panelTop": 634,
+    "panelH": 186,
+    "panelTop": 626,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2159,7 +2159,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2308
+     "scrollY": 2329
     },
     "s4": {
      "title": true,
@@ -2167,7 +2167,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2885
+     "scrollY": 2909
     },
     "s5": {
      "title": true,
@@ -2175,7 +2175,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 5656
+     "scrollY": 5799
     }
    }
   },
@@ -2185,13 +2185,13 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 385,
+    "top": 383,
     "targetH": 44,
     "visibleH": 44,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 155,
-    "panelTop": 657,
+    "panelH": 163,
+    "panelTop": 649,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2257,21 +2257,21 @@
    "name": "contrast samples on landing/tour/result (min ratio over 20 text samples on the result screen)",
    "ok": null,
    "evidence": {
-    "min": 5.4,
+    "min": 5.34,
     "worst": [
      {
       "q": "#result-status",
-      "ratio": 5.4,
+      "ratio": 5.34,
       "need": 3
      },
      {
       "q": "#btn-result-primary",
-      "ratio": 5.57,
+      "ratio": 5.65,
       "need": 4.5
      },
      {
       "q": ".strip-status",
-      "ratio": 5.82,
+      "ratio": 5.86,
       "need": 4.5
      }
     ]
@@ -2288,12 +2288,12 @@
    "name": "Getting started at 375-dark: no horizontal scroll, \"Start the walkthrough\" is above the fold (no scrolling) and at least 44 px tall, \"Open example\" is 44 px tall, colour scheme honoured",
    "ok": true,
    "evidence": {
-    "btnTop": 564,
-    "btnBottom": 608,
+    "btnTop": 575,
+    "btnBottom": 619,
     "btnH": 44,
     "btnW": 198,
     "secH": 48,
-    "h1Bottom": 222,
+    "h1Bottom": 225,
     "vh": 812,
     "scheme": "dark"
    }
@@ -2319,13 +2319,13 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 307,
+    "top": 306,
     "targetH": 225,
     "visibleH": 225,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 127,
-    "panelTop": 685,
+    "panelH": 135,
+    "panelTop": 677,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2338,42 +2338,42 @@
    "evidence": {
     "tall": true,
     "bottomBar": true,
-    "free": 634,
+    "free": 626,
     "card": {
      "found": true,
-     "top": 166,
+     "top": 169,
      "targetH": 1530,
-     "visibleH": 646,
-     "coveredH": 178,
-     "coveredFrac": 0.28,
-     "panelH": 178,
-     "panelTop": 634,
+     "visibleH": 643,
+     "coveredH": 186,
+     "coveredFrac": 0.29,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
     },
     "title": {
      "found": true,
-     "top": 184,
+     "top": 187,
      "targetH": 44,
      "visibleH": 44,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 178,
-     "panelTop": 634,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
     },
     "crops": {
      "found": true,
-     "top": 368,
+     "top": 371,
      "targetH": 243,
      "visibleH": 243,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 178,
-     "panelTop": 634,
+     "panelH": 186,
+     "panelTop": 626,
      "vh": 812,
      "pointInsidePanel": false,
      "hscroll": 0
@@ -2386,13 +2386,13 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 368,
+    "top": 371,
     "targetH": 243,
     "visibleH": 243,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 178,
-    "panelTop": 634,
+    "panelH": 186,
+    "panelTop": 626,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2417,7 +2417,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2306
+     "scrollY": 2328
     },
     "s4": {
      "title": true,
@@ -2425,7 +2425,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 2885
+     "scrollY": 2909
     },
     "s5": {
      "title": true,
@@ -2433,7 +2433,7 @@
      "skip": true,
      "nextTop": 759,
      "position": "fixed",
-     "scrollY": 5656
+     "scrollY": 5685
     }
    }
   },
@@ -2443,13 +2443,13 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 385,
+    "top": 383,
     "targetH": 44,
     "visibleH": 44,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 155,
-    "panelTop": 657,
+    "panelH": 163,
+    "panelTop": 649,
     "vh": 812,
     "pointInsidePanel": false,
     "hscroll": 0
@@ -2515,21 +2515,21 @@
    "name": "contrast samples on landing/tour/result (min ratio over 20 text samples on the result screen)",
    "ok": null,
    "evidence": {
-    "min": 6.3,
+    "min": 6.85,
     "worst": [
      {
-      "q": ".stat-note",
-      "ratio": 6.3,
-      "need": 4.5
-     },
-     {
       "q": ".strip-status",
-      "ratio": 6.58,
+      "ratio": 6.85,
       "need": 4.5
      },
      {
       "q": ".region-locate",
-      "ratio": 6.58,
+      "ratio": 6.85,
+      "need": 4.5
+     },
+     {
+      "q": ".region-rule",
+      "ratio": 6.85,
       "need": 4.5
      }
     ]
@@ -2552,12 +2552,12 @@
    "name": "Getting started at 1366-dark: no horizontal scroll, \"Start the walkthrough\" is above the fold (no scrolling) and at least 44 px tall, \"Open example\" is 44 px tall, colour scheme honoured",
    "ok": true,
    "evidence": {
-    "btnTop": 394,
-    "btnBottom": 438,
+    "btnTop": 405,
+    "btnBottom": 449,
     "btnH": 44,
     "btnW": 198,
     "secH": 48,
-    "h1Bottom": 143,
+    "h1Bottom": 146,
     "vh": 900,
     "scheme": "dark"
    }
@@ -2567,13 +2567,13 @@
    "name": "tour step 1 at 1366-dark: panel fits (shorter than the viewport), the Before image fits the width (>= 240 px wide at 375; it is a thumbnail of a 1366 px page, so its text is not legible: see the report), Next is visible and 44 px tall, no horizontal scroll",
    "ok": true,
    "evidence": {
-    "panelH": 442,
+    "panelH": 450,
     "vh": 900,
     "canvasW": 354,
     "canvasH": 234,
     "canvasRight": 860,
     "vw": 1366,
-    "nextBottom": 496,
+    "nextBottom": 507,
     "nextH": 44
    }
   },
@@ -2583,12 +2583,12 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 339,
+    "top": 343,
     "targetH": 460,
     "visibleH": 460,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 150,
+    "panelH": 158,
     "panelTop": 94,
     "vh": 900,
     "pointInsidePanel": false,
@@ -2602,15 +2602,15 @@
    "evidence": {
     "tall": true,
     "bottomBar": false,
-    "free": 600,
+    "free": 592,
     "card": {
      "found": true,
-     "top": 308,
+     "top": 316,
      "targetH": 1108,
-     "visibleH": 592,
+     "visibleH": 584,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 206,
+     "panelH": 214,
      "panelTop": 94,
      "vh": 900,
      "pointInsidePanel": false,
@@ -2618,12 +2618,12 @@
     },
     "title": {
      "found": true,
-     "top": 329,
+     "top": 337,
      "targetH": 44,
      "visibleH": 44,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 206,
+     "panelH": 214,
      "panelTop": 94,
      "vh": 900,
      "pointInsidePanel": false,
@@ -2631,12 +2631,12 @@
     },
     "crops": {
      "found": true,
-     "top": 462,
+     "top": 470,
      "targetH": 183,
      "visibleH": 183,
      "coveredH": 0,
      "coveredFrac": 0,
-     "panelH": 206,
+     "panelH": 214,
      "panelTop": 94,
      "vh": 900,
      "pointInsidePanel": false,
@@ -2650,12 +2650,12 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 462,
+    "top": 470,
     "targetH": 183,
     "visibleH": 183,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 206,
+    "panelH": 214,
     "panelTop": 94,
     "vh": 900,
     "pointInsidePanel": false,
@@ -2671,7 +2671,7 @@
      "title": true,
      "next": true,
      "skip": true,
-     "nextTop": 452,
+     "nextTop": 463,
      "position": "sticky",
      "scrollY": 0
     },
@@ -2679,25 +2679,25 @@
      "title": true,
      "next": true,
      "skip": true,
-     "nextTop": 159,
+     "nextTop": 167,
      "position": "sticky",
-     "scrollY": 1057
+     "scrollY": 1082
     },
     "s4": {
      "title": true,
      "next": true,
      "skip": true,
-     "nextTop": 215,
+     "nextTop": 223,
      "position": "sticky",
-     "scrollY": 1177
+     "scrollY": 1204
     },
     "s5": {
      "title": true,
      "next": true,
      "skip": true,
-     "nextTop": 191,
+     "nextTop": 199,
      "position": "sticky",
-     "scrollY": 3102
+     "scrollY": 3133
     }
    }
   },
@@ -2707,12 +2707,12 @@
    "ok": true,
    "evidence": {
     "found": true,
-    "top": 566,
+    "top": 570,
     "targetH": 44,
     "visibleH": 44,
     "coveredH": 0,
     "coveredFrac": 0,
-    "panelH": 182,
+    "panelH": 190,
     "panelTop": 94,
     "vh": 900,
     "pointInsidePanel": false,
@@ -2779,21 +2779,21 @@
    "name": "contrast samples on landing/tour/result (min ratio over 20 text samples on the result screen)",
    "ok": null,
    "evidence": {
-    "min": 6.3,
+    "min": 6.85,
     "worst": [
      {
-      "q": ".stat-note",
-      "ratio": 6.3,
-      "need": 4.5
-     },
-     {
       "q": ".strip-status",
-      "ratio": 6.58,
+      "ratio": 6.85,
       "need": 4.5
      },
      {
       "q": ".region-locate",
-      "ratio": 6.58,
+      "ratio": 6.85,
+      "need": 4.5
+     },
+     {
+      "q": ".region-rule",
+      "ratio": 6.85,
       "need": 4.5
      }
     ]
@@ -2966,7 +2966,7 @@
    "name": "Sign off by keyboard completes (\"Signed off by QA on ...\") and the primary becomes the next step",
    "ok": true,
    "evidence": {
-    "signed": "Signed off by QAQA on 8 Dec 2026, 09:58.",
+    "signed": "Signed off by QAQA on 10 Dec 2026, 07:25.",
     "primary": "Use as new Before screenshot (promote)",
     "reached": true
    }
@@ -3255,7 +3255,7 @@
      "role": "button",
      "pos": "static",
      "x": 23,
-     "y": 518,
+     "y": 526,
      "w": 328,
      "h": 245,
      "vw": 375,
@@ -3295,7 +3295,7 @@
     "role": "button",
     "pos": "static",
     "x": 23,
-    "y": 518,
+    "y": 526,
     "w": 328,
     "h": 245,
     "vw": 375,
@@ -3326,7 +3326,7 @@
     "role": "button",
     "pos": "static",
     "x": 23,
-    "y": 518,
+    "y": 526,
     "w": 328,
     "h": 245,
     "vw": 375,
@@ -3388,7 +3388,7 @@
      "role": "button",
      "pos": "static",
      "x": 159,
-     "y": 168,
+     "y": 179,
      "w": 1049,
      "h": 262,
      "vw": 1366,
@@ -3427,9 +3427,9 @@
     "label": "Enlarge image",
     "role": "button",
     "pos": "static",
-    "x": 52,
-    "y": 168,
-    "w": 1263,
+    "x": 159,
+    "y": 179,
+    "w": 1049,
     "h": 262,
     "vw": 1366,
     "vh": 900,
@@ -3459,7 +3459,7 @@
     "role": "button",
     "pos": "static",
     "x": 52,
-    "y": 168,
+    "y": 179,
     "w": 1263,
     "h": 262,
     "vw": 1366,
@@ -3632,7 +3632,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 496,
+     "nextBottom": 507,
      "nextH": 44,
      "vh": 900
     },
@@ -3642,7 +3642,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 518,
+     "nextBottom": 530,
      "nextH": 44,
      "vh": 900
     },
@@ -3652,7 +3652,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 203,
+     "nextBottom": 211,
      "nextH": 44,
      "vh": 900
     },
@@ -3662,7 +3662,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 259,
+     "nextBottom": 267,
      "nextH": 44,
      "vh": 900
     },
@@ -3672,7 +3672,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 235,
+     "nextBottom": 243,
      "nextH": 44,
      "vh": 900
     }
@@ -3689,7 +3689,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 496,
+     "nextBottom": 507,
      "nextH": 44,
      "vh": 900
     },
@@ -3699,7 +3699,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 519,
+     "nextBottom": 529,
      "nextH": 44,
      "vh": 900
     },
@@ -3709,7 +3709,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 203,
+     "nextBottom": 211,
      "nextH": 44,
      "vh": 900
     },
@@ -3719,7 +3719,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 259,
+     "nextBottom": 267,
      "nextH": 44,
      "vh": 900
     },
@@ -3729,7 +3729,7 @@
      "next": true,
      "skip": true,
      "title_in": true,
-     "nextBottom": 235,
+     "nextBottom": 243,
      "nextH": 44,
      "vh": 900
     }
@@ -3746,7 +3746,7 @@
      "status": "FAIL — 2 changes found (",
      "regions": 2,
      "notice": "none",
-     "ms": 1839
+     "ms": 1531
     },
     {
      "id": "hcm-job-data",
@@ -3754,7 +3754,7 @@
      "status": "FAIL — 3 changes found (",
      "regions": 3,
      "notice": "none",
-     "ms": 1885
+     "ms": 1776
     },
     {
      "id": "hcm-personal-data",
@@ -3762,7 +3762,7 @@
      "status": "FAIL — 4 changes found (",
      "regions": 4,
      "notice": "none",
-     "ms": 1517
+     "ms": 1451
     },
     {
      "id": "fscm-voucher",
@@ -3770,7 +3770,7 @@
      "status": "FAIL — 4 changes found (",
      "regions": 4,
      "notice": "none",
-     "ms": 1333
+     "ms": 1230
     },
     {
      "id": "fscm-po",
@@ -3778,7 +3778,7 @@
      "status": "FAIL — 1 change found (u",
      "regions": 1,
      "notice": "none",
-     "ms": 1096
+     "ms": 1080
     },
     {
      "id": "hcm-job-data-shifted",
@@ -3786,7 +3786,7 @@
      "status": "PASS — no unexpected cha",
      "regions": 0,
      "notice": "none",
-     "ms": 1181
+     "ms": 1039
     },
     {
      "id": "hcm-job-data-zoom110",
@@ -3794,7 +3794,7 @@
      "status": "FAIL — 25 changes found ",
      "regions": 25,
      "notice": "none",
-     "ms": 1348
+     "ms": 1515
     },
     {
      "id": "fscm-po-identical",
@@ -3802,7 +3802,7 @@
      "status": "PASS — no unexpected cha",
      "regions": 0,
      "notice": "none",
-     "ms": 1209
+     "ms": 1231
     }
    ]
   },
