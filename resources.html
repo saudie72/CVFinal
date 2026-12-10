@@ -27,7 +27,7 @@
   <main id="main" class="page prose" tabindex="-1">
     <h1>Resources</h1>
     <p class="lede">Links open the official documentation in a new tab. The app itself makes no network requests.</p>
-    <nav class="toc" aria-label="On this page"><ul><li><a href="#opencv">OpenCV.js</a></li><li><a href="#web">Web platform (MDN and Chrome)</a></li><li><a href="#hosting">Hosting (Netlify)</a></li><li><a href="#design">Design and accessibility</a></li><li><a href="#erp">ERP background (Oracle PeopleBooks)</a></li><li><a href="#testing">Related testing tools</a></li><li><a href="#agents">Claude Code (how the team was built)</a></li><li><a href="#project">This project</a></li></ul></nav>
+    <nav class="toc" aria-label="On this page"><ul><li><a href="#opencv">OpenCV.js</a></li><li><a href="#ocr">Text recognition (Tesseract)</a></li><li><a href="#web">Web platform (MDN and Chrome)</a></li><li><a href="#hosting">Hosting (Netlify)</a></li><li><a href="#design">Design and accessibility</a></li><li><a href="#erp">ERP background (Oracle PeopleBooks)</a></li><li><a href="#testing">Related testing tools</a></li><li><a href="#agents">Claude Code (how the team was built)</a></li><li><a href="#project">This project</a></li></ul></nav>
     <section id="opencv"><h2>OpenCV.js</h2>
       <ul>
         <li><a href="https://docs.opencv.org/4.x/d0/d84/tutorial_js_usage.html" target="_blank" rel="noopener noreferrer">OpenCV.js usage tutorial</a></li>
@@ -36,6 +36,15 @@
         <li><a href="https://docs.opencv.org/4.x/d7/dd0/tutorial_js_thresholding.html" target="_blank" rel="noopener noreferrer">OpenCV.js thresholding</a></li>
         <li><a href="https://docs.opencv.org/4.x/d0/d43/tutorial_js_table_of_contents_contours.html" target="_blank" rel="noopener noreferrer">OpenCV.js contours</a></li>
         <li><a href="https://docs.opencv.org/4.x/d3/d50/group__imgproc__colormap.html" target="_blank" rel="noopener noreferrer">OpenCV colormaps (heatmap)</a></li>
+        <li><a href="https://docs.opencv.org/4.x/d3/de6/tutorial_js_houghlines.html" target="_blank" rel="noopener noreferrer">OpenCV.js Hough Line Transform</a> (table and section lines)</li>
+      </ul>
+    </section>
+
+    <section id="ocr"><h2>Text recognition (Tesseract) and the evaluation set</h2>
+      <ul>
+        <li><a href="https://github.com/naptha/tesseract.js-core" target="_blank" rel="noopener noreferrer">tesseract.js-core</a> 7.0.0 (commit acffef2): Tesseract OCR compiled to WebAssembly, file <code>tesseract-core-lstm.wasm.js</code>. Apache License 2.0, copy in <code>vendor/tesseract/7.0.0/</code>.</li>
+        <li><a href="https://github.com/tesseract-ocr/tessdata_fast" target="_blank" rel="noopener noreferrer">tessdata_fast</a> (commit 8741641): the English LSTM model <code>eng.traineddata</code>. Apache License 2.0, copy in <code>vendor/tesseract/7.0.0/</code>.</li>
+        <li>Evaluation set: generated from this project's fictional Demo ERP pages (<code>tools/eval/</code>); the phone photos and screen recordings are simulated from those screenshots. No outside dataset or real screenshots are used.</li>
       </ul>
     </section>
 

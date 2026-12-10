@@ -42,11 +42,15 @@
     allowHomography: true,
     orbFeatures: 2000,
     borderPad: 2,        // px of the warp border also ignored (interpolation fringe)
+    edgeIgnore: 0,       // px around the page edge to ignore (photo mode: bezel/rounding left by straightening)
     ssimMaxPixels: 1500000,
     heatmapBlend: 0.55,
     forceLutHeatmap: false,
     drawZones: true,     // grey hatching for ignore zones on the boxes image
-    images: true         // set false to skip the RGBA outputs (e.g. leak loops, batch runs)
+    images: true,        // set false to skip the RGBA outputs (e.g. leak loops, batch runs)
+    crops: true,         // grey, enlarged before/after crops of each change for OCR (ocr.worker.js)
+    maxCrops: 12,
+    elements: true       // field/button/table inventory of both screenshots (js/cv/elements.js)
   };
 
   var RED = [220, 38, 38, 255], WHITE = [255, 255, 255, 255];
@@ -56,7 +60,7 @@
     var s = {}, k;
     for (k in ErpCV.DEFAULTS) s[k] = ErpCV.DEFAULTS[k];
     if (user) for (k in user) if (user[k] !== undefined && user[k] !== null && k in ErpCV.DEFAULTS) s[k] = user[k];
-    ['T', 'kernel', 'dilateIter', 'erodeIter', 'blur', 'minArea', 'mergeGap', 'scaledBlur', 'thresholdPct', 'maxShift',
+    ['T', 'kernel', 'dilateIter', 'erodeIter', 'blur', 'minArea', 'mergeGap', 'scaledBlur', 'thresholdPct', 'maxShift', 'edgeIgnore',
      'minMatchScore', 'fallbackMatchScore', 'orbFeatures', 'borderPad', 'ssimMaxPixels', 'heatmapBlend'].forEach(function (key) {
       var v = Number(s[key]); s[key] = isFinite(v) ? v : ErpCV.DEFAULTS[key];
     });
@@ -79,6 +83,77 @@
   function toImage(m) {   // copy out of the Wasm heap (CV_8UC4, continuous)
     return { width: m.cols, height: m.rows, data: new Uint8ClampedArray(m.data) };
   }
+
+  // Make a crop easy for Tesseract: black text on plain white, with the boxes around fields and buttons
+  // removed. Tesseract's layout step skips text that sits inside drawn boxes, and it cannot read the
+  // white-on-dark text of a primary button. Both polarities are handled the same way:
+  //   text = pixels that differ from their neighbourhood's median by more than 40 (local contrast)
+  //   minus long thin lines (morphological OPEN with a 25*scale x 1 and a 1 x 15*scale kernel) = borders
+  // and the result is painted black on white. (Thresholding + morphology, Labs 01-02.)
+  ErpCV.cleanForOcr = function (cv, big, scale, T) {
+    var k = Math.min(255, (10 * scale) | 1);
+    var med = T(new cv.Mat()), diff = T(new cv.Mat()), mask = T(new cv.Mat());
+    cv.medianBlur(big, med, k);
+    cv.absdiff(big, med, diff);
+    cv.threshold(diff, mask, 40, 255, cv.THRESH_BINARY);
+    var lines = T(new cv.Mat()), tmp = T(new cv.Mat());
+    var hk = T(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(25 * scale, 1)));
+    var vk = T(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(1, 15 * scale)));
+    cv.morphologyEx(mask, lines, cv.MORPH_OPEN, hk);
+    cv.morphologyEx(mask, tmp, cv.MORPH_OPEN, vk);
+    cv.bitwise_or(lines, tmp, lines);
+    var grow = T(cv.getStructuringElement(cv.MORPH_RECT, new cv.Size(3, 3)));
+    cv.dilate(lines, lines, grow);
+    cv.subtract(mask, lines, mask);
+    var out = new cv.Mat();
+    cv.bitwise_not(mask, out);
+    [med, diff, mask, lines, tmp, hk, vk, grow].forEach(T.drop);
+    return T(out);
+  };
+
+  // Grey crops of one change from the baseline and the aligned candidate, padded and enlarged so a
+  // 13 px label is about 40 px tall (Tesseract's LSTM reads best there). Changes larger than 0.6 MP
+  // are skipped: a whole-page change has no single text to read.
+  ErpCV.textCrops = function (cv, A, B, regions, max, T) {
+    var out = [], W = A.cols, H = A.rows, pad = 6;
+    var ga = T(new cv.Mat()), gb = T(new cv.Mat());
+    cv.cvtColor(A, ga, cv.COLOR_RGBA2GRAY); cv.cvtColor(B, gb, cv.COLOR_RGBA2GRAY);
+    var gaData = new Uint8Array(ga.data), gbData = new Uint8Array(gb.data);   // copies: the heap may move
+    regions.slice(0, max).forEach(function (r) {
+      if (r.width * r.height > 600000) { out.push({ id: r.id, skipped: 'too large' }); return; }
+      var x0 = Math.max(0, r.x - pad), y0 = Math.max(0, r.y - pad);
+      var x1 = Math.min(W, r.x + r.width + pad), y1 = Math.min(H, r.y + r.height + pad);
+      // A change often covers one character ("000123" -> "300123" changes only the first digit). For such
+      // narrow changes (narrower than 2.5x their height), widen the crop to the whole run of text on those rows: keep stepping out while there is ink (a dark
+      // pixel, in either screenshot) within the next 10 px; stop at a wider gap or after 320 px.
+      if (r.height <= 60 && r.width < 2.5 * r.height) {    // only for narrow changes (a character or two)
+        var ink = function (x) {
+          for (var y = r.y; y < r.y + r.height; y++) { if (gaData[y * W + x] < 140 || gbData[y * W + x] < 140) return true; }
+          return false;
+        };
+        var gap = 10, lim = 320, x, last;
+        for (last = x0, x = x0 - 1; x >= Math.max(0, x0 - lim); x--) { if (ink(x)) last = x; else if (last - x > gap) break; }
+        x0 = Math.max(0, Math.min(x0, last - 3));
+        for (last = x1 - 1, x = x1; x < Math.min(W, x1 + lim); x++) { if (ink(x)) last = x; else if (x - last > gap) break; }
+        x1 = Math.min(W, Math.max(x1, last + 4));
+      }
+      var scale = r.height < 40 ? 3 : r.height < 120 ? 2 : 1;
+      if ((x1 - x0) * scale > 2400) scale = Math.max(1, Math.floor(2400 / (x1 - x0)));
+      var rect = new cv.Rect(x0, y0, x1 - x0, y1 - y0), item = { id: r.id, scale: scale, box: { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } };
+      [['before', ga], ['after', gb]].forEach(function (pair) {
+        var roi = T(pair[1].roi(rect)), big = T(new cv.Mat());
+        cv.resize(roi, big, new cv.Size(rect.width * scale, rect.height * scale), 0, 0, cv.INTER_CUBIC);
+        var clean = ErpCV.cleanForOcr(cv, big, scale, T);
+        // both: the plain grey crop reads best for ordinary text; the cleaned one rescues text inside
+        // boxes and on dark buttons. ocr.worker.js reads the plain one first and the cleaned one if needed.
+        item[pair[0]] = { w: big.cols, h: big.rows, data: new Uint8Array(big.data), clean: new Uint8Array(clean.data) };
+        T.drop(clean); T.drop(big); T.drop(roi);
+      });
+      out.push(item);
+    });
+    T.drop(ga); T.drop(gb);
+    return out;
+  };
 
   function zoneRects(zones, W, H) {
     var out = [];
@@ -202,6 +277,10 @@
       zr.forEach(function (z) {
         cv.rectangle(ignore, new cv.Point(z.x, z.y), new cv.Point(z.x + z.w - 1, z.y + z.h - 1), [255, 0, 0, 0], -1, cv.LINE_8);
       });
+      if (s.edgeIgnore > 0) {
+        var e = Math.round(s.edgeIgnore);
+        cv.rectangle(ignore, new cv.Point(0, 0), new cv.Point(W - 1, H - 1), [255, 0, 0, 0], 2 * e, cv.LINE_8);
+      }
       if (al.valid) {
         var inv = T(new cv.Mat());
         cv.threshold(al.valid, inv, 127, 255, cv.THRESH_BINARY_INV);
@@ -261,6 +340,16 @@
       // page; thresholdPct additionally fails pages with widespread sub-minArea speckle (docs/cv-pipeline-notes.md)
       var status = regions.length > 0 || changedPct > s.thresholdPct ? 'FAIL' : 'PASS';
 
+      // 6b. OCR crops (read in ocr.worker.js) and the page-element inventory (js/cv/elements.js)
+      var crops = null, elements = null;
+      if (s.crops && regions.length && typeof ErpCV.textCrops === 'function') { crops = ErpCV.textCrops(cv, A, B, regions, s.maxCrops, T); step('crops'); }
+      if (s.elements && typeof ErpCV.findElements === 'function') {
+        try {
+          elements = ErpCV.diffElements(ErpCV.findElements(cv, A), ErpCV.findElements(cv, B));
+        } catch (e) { elements = { error: String(e && e.message || e) }; }
+        step('elements');
+      }
+
       // 7. images (RGBA copies, safe to transfer)
       var images = null, heatMethod = null;
       if (s.images) {
@@ -291,6 +380,8 @@
         zones: zr,
         size: { width: W, height: H },
         heatmapMethod: heatMethod,
+        crops: crops,
+        elements: elements,
         timings: times,
         ms: 0,
         images: images

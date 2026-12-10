@@ -77,6 +77,23 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
+# OCR worker (Tesseract, self-hosted under /vendor/tesseract/7.0.0/, which the /vendor/* rule caches).
+[[headers]]
+  for = "/ocr.worker.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/recordings.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Evaluation set and results (eval/pairs, eval/photos, eval/recordings, eval/results.json). Revalidate.
+[[headers]]
+  for = "/eval/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
 # Security headers for every path. This rule sets no Cache-Control, so it
 # never overlaps with the cache rules above.
 [[headers]]
@@ -91,4 +108,4 @@
     # new Function (EvalError without it); 'wasm-unsafe-eval' alone is not
     # enough. Verified by Volt, see docs/worker-notes.md (CSP section).
     # Inline scripts and styles are blocked: the app must use external files.
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"

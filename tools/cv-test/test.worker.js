@@ -2,7 +2,7 @@
  * js/cv/* files in the same order as inspector.worker.js, decodes PNGs with OffscreenCanvas and
  * runs ErpCV.compare. Driven by harness.html (which run.js controls through Playwright). */
 importScripts('../../vendor/opencv/4.13.0/opencv.js',
-  '../../js/cv/align.js', '../../js/cv/ssim.js', '../../js/cv/heatmap.js', '../../js/cv/pipeline.js');
+  '../../js/cv/align.js', '../../js/cv/ssim.js', '../../js/cv/heatmap.js', '../../js/cv/elements.js', '../../js/cv/rectify.js', '../../js/cv/pipeline.js');
 
 // NOTE: the opencv.js Module is a *thenable* that calls back with itself. Resolving a Promise with it
 // makes the Promise adopt it again and again (never settles), so resolve with a wrapper object.

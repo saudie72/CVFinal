@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare recordings - ERP Visual Regression Inspector</title>
+  <meta name="description" content="Compare two screen recordings of the same PeopleSoft transaction and find the first step that looks different.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/recordings-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="app-header">
+    <a class="brand" href="index.html#/library">ERP Visual Regression Inspector</a>
+    <nav class="app-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html#/start">Getting started</a></li>
+        <li><a href="index.html#/library">My pages</a></li>
+        <li><a href="recordings.html" aria-current="page">Recordings</a></li>
+        <li><a href="index.html#/settings">Settings</a></li>
+        <li><a href="how-it-works.html">How it works</a></li>
+        <li><a href="resources.html">Resources</a></li>
+      </ul>
+    </nav>
+    <div class="status">
+      <div id="status-pill" class="pill" data-state="loading" role="status" aria-live="polite" aria-atomic="true">
+        <span class="icon" aria-hidden="true"></span>
+        <span id="status-text">Getting ready: loading the comparison engine…</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page" tabindex="-1">
+    <h1>Compare two screen recordings</h1>
+    <p class="screen-purpose">Record the same transaction before and after a PeopleSoft update (any screen recorder, .webm or .mp4). The inspector reads both videos frame by frame, finds each page you stopped on, pairs the steps up, and shows the first step that looks different.</p>
+
+    <section class="panel" aria-labelledby="h-rec-input">
+      <h2 id="h-rec-input">Your recordings</h2>
+      <div class="rec-inputs">
+        <div class="field">
+          <label class="drop" for="rec-before">
+            <span class="drop-title">Before the update</span>
+            <span id="rec-before-name" class="hint">Choose a video file.</span>
+            <input id="rec-before" class="sr-only" type="file" accept="video/*">
+          </label>
+        </div>
+        <div class="field">
+          <label class="drop" for="rec-after">
+            <span class="drop-title">After the update</span>
+            <span id="rec-after-name" class="hint">Choose a video file.</span>
+            <input id="rec-after" class="sr-only" type="file" accept="video/*">
+          </label>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="rec-compare" class="btn btn-primary" type="button" disabled>Compare recordings</button>
+        <label for="rec-example" class="sr-only">Example</label>
+        <select id="rec-example">
+          <option value="changed-step3">Example: Personal Data changed (step 3)</option>
+          <option value="changed-step2">Example: Job Data changed, with a longer pause (step 2)</option>
+          <option value="same-slower">Example: same pages, different timing (no difference)</option>
+        </select>
+        <button id="rec-load-example" class="btn" type="button">Try the example</button>
+      </div>
+      <p id="rec-progress" class="hint" aria-live="polite"></p>
+      <p id="rec-error" class="field-error" role="alert" hidden></p>
+      <p class="hint">The videos are decoded by your browser. Nothing is uploaded. Steps are pages that stay still for at least 0.4 seconds; quick scrolling and loading frames are skipped.</p>
+    </section>
+
+    <section id="rec-result" class="panel" aria-labelledby="h-rec-result" hidden>
+      <h2 id="h-rec-result">Result</h2>
+      <p id="rec-summary" class="result-status" tabindex="-1"></p>
+      <ol id="rec-steps" class="rec-steps"></ol>
+      <section id="rec-detail" aria-labelledby="h-rec-detail" hidden>
+        <h3 id="h-rec-detail"></h3>
+        <div class="canvas-wrap"><canvas id="rec-detail-canvas" role="img" aria-label=""></canvas></div>
+        <p class="hint">Red boxes: what changed in this step, on the After frame. To review and sign off a step, save its two frames and compare them on <a href="index.html#/library">My pages</a>.</p>
+      </section>
+    </section>
+
+    <template id="tpl-rec-step">
+      <li class="rec-step">
+        <div class="rec-step-head"><strong class="rec-step-title"></strong> <span class="rec-step-status"></span></div>
+        <p class="hint rec-step-time"></p>
+        <div class="rec-thumbs">
+          <figure><canvas class="rec-thumb-before" role="img"></canvas><figcaption>Before</figcaption></figure>
+          <figure><canvas class="rec-thumb-after" role="img"></canvas><figcaption>After</figcaption></figure>
+        </div>
+        <div class="actions">
+          <button class="btn rec-show" type="button">Show changes</button>
+          <button class="btn rec-save" type="button">Save both frames (PNG)</button>
+        </div>
+      </li>
+    </template>
+  </main>
+
+  <footer class="app-footer">
+    <p>Demo ERP (fictional) · Everything runs on this device. No data leaves your browser.</p>
+    <p class="credit">Built and reviewed by a team of AI agents. <a href="how-it-works.html#team">Who built this</a>.</p>
+    <p class="disclaimer">A supplemental quality-assurance tool for the visual-comparison part of testing — not a replacement for functional or security testing.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,18 @@
+[
+ {
+  "case": "hcm-job-data__faint-colour",
+  "file": "eval/failures/case-faint-colour.png",
+  "title": "Label colour changed very slightly (#555 to #5f5f5f)",
+  "rawMaxDiff": 10,
+  "blurredMaxDiff": 7,
+  "T": 25
+ },
+ {
+  "case": "tl-timesheet__border-colour",
+  "file": "eval/failures/case-thin-border.png",
+  "title": "A field border colour changed (#b5c0cc to #8fa0b3)",
+  "rawMaxDiff": 38,
+  "blurredMaxDiff": 22,
+  "T": 25
+ }
+]

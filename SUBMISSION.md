@@ -1,4 +1,4 @@
-# Final exam submission: ERP Visual Regression Inspector
+# Final submission: ERP Visual Regression Inspector
 
 | Submit | Link |
 |---|---|
@@ -7,27 +7,24 @@
 
 Everything is on the `main` branch.
 
-## How the app meets each requirement
+## Part 1: the application (rubric)
 
-| Area | What the rubric asks | Where to see it | Evidence |
-|---|---|---|---|
-| **Live app** | The Netlify URL opens in Chrome and the app works without errors | https://cvfinal-erp-inspector.netlify.app/ → Getting started → Open example | Live check: page loads, OpenCV ready in about 3 s, the Timesheet example gives FAIL with 2 changes, 0 requests to other sites. The app itself logs no console errors (see the note on the browser console below). |
-| **OpenCV.js** | Real, visible computer vision that fits the use case | Result screen: outlined changes, heat map, side by side, slide to compare | `js/cv/align.js` (resize, `matchTemplate` translation, ORB + homography), `js/cv/pipeline.js` (absdiff, threshold, morphology, contours → numbered change boxes), `js/cv/ssim.js`, `js/cv/heatmap.js` (`applyColorMap`). 22/22 test pairs as expected (`node tools/cv-test/run.js`); notes in `docs/cv-pipeline-notes.md`. |
-| **WebAssembly** | OpenCV.js loads once in a Web Worker, no freezing, every Mat deleted | DevTools → Sources → Threads: `inspector.worker.js` | OpenCV.js 4.13.0 self-hosted at `vendor/opencv/4.13.0/opencv.js`, loaded once by `inspector.worker.js`; the page stays at ~60 fps with 0 long tasks during compares; every Mat tracked and deleted (1,920 created / 1,920 deleted), Wasm heap flat over 20 runs, a deliberate leak is caught; 30 s watchdog. `docs/worker-notes.md`. |
-| **IndexedDB** | Results persist after a refresh, Reset app data works, visible in DevTools | DevTools → Application → IndexedDB → `erpinspector`; Settings → Reset app data | Database `erpinspector` v1 with stores `pages`, `ignoreZones`, `runs`, `settings`; saved pages and results survive a refresh (checked on the live site); Reset app data deletes the database, including when another tab is open. `js/db.js`, `docs/db-notes.md` (32/32 tests). |
-| **Agent team** | The four required agents plus sensible others, skills, models, personalities, built through the orchestrator | `.claude/agents/`, `.claude/skills/`, `docs/agent-brains.md`, `docs/handoff-log.md`, README "The agent team" | 17 agents (orchestrator Atlas, opencv-expert Iris, wasm-expert Volt, indexeddb-expert Ledger + UI/UX, front end, QA, release, mock ERP, 6 ERP domain roles, meta agent); 26 skills; models opus/sonnet/haiku with reasons; a name and personality each; 148 logged handoffs and peer reviews; who-did-what summary in the README. |
-| **Knowledge & research** | Docs folder and knowledge folders with real notes, sources and examples, all on main | `docs/`, `knowledge/<agent>/docs` and `/examples`, `knowledge/VERIFICATION.md` | 12 research topics + business case + ERP specs in `docs/`; every agent has a knowledge folder with cited notes and runnable examples; examples verified by `bash tools/verify-knowledge/run_all.sh`; team lint "TEAM OK". |
+| Criterion | Where to see it |
+|---|---|
+| Solves a real problem for a clearly named user (20) | A PeopleSoft QA tester / test lead checking pages after PUM, PeopleTools or customization changes. README "Who it is for"; How it works → [Who it is for](https://cvfinal-erp-inspector.netlify.app/how-it-works.html#who); `docs/business-case.md` |
+| At least three course techniques from at least two groups, each doing real work (50) | Group A: absdiff, thresholding and masks (Labs 01–02), Gaussian blur, morphology and Canny (Lab 08). Group B: video frame by frame (Lab 04), contours (Lab 05), Hough lines (Lab 09), alignment and perspective transform (Lab 11). Group C: OCR with Tesseract's LSTM (Lab 19). Table with files: How it works → [Computer vision techniques](https://cvfinal-erp-inspector.netlify.app/how-it-works.html#techniques) and README |
+| Runs on the user's own photo, upload or webcam (20) | Upload or paste a PNG screenshot; or a JPEG / **Take a photo of the screen** (phone camera), straightened with draggable corners; or two screen recordings on [Recordings](https://cvfinal-erp-inspector.netlify.app/recordings.html). Results appear in the page. |
+| "How it works" page with a 20-image test set, a score and two failure cases (25) | [How it works → How well it works](https://cvfinal-erp-inspector.netlify.app/how-it-works.html#evaluation): 50 held-out pairs, 80% right PASS/FAIL (100% on ordinary changes), confusion table, per-change table, OCR 19/20, elements 14/15, photos 16/16, recordings 3/3; two failure cases with pictures and reasons. Data: `eval/`, `eval/results.json` |
+| Runs in the browser on Netlify, opens and works on the first try on a laptop and a phone (20) | Static site, no sign-in, no setup; header links wrap on phones (375 px checked); all image work on the device |
+| Public GitHub repository with a complete README (15) | README: what it does, who it is for, technique → lab → file table, evaluation, deploy steps |
 
-## Required features
+## How to check it in 3 minutes
 
-- **Resources page:** https://cvfinal-erp-inspector.netlify.app/resources.html links the official docs (OpenCV.js, MDN WebAssembly/Workers/IndexedDB, Chrome DevTools, Netlify, Apple HIG, WCAG, Claude Code), the GitHub repo and the course guide.
-- **Reset app data:** Settings → Reset app data.
-- **Orchestrator summary of who did what:** `README.md` → "The agent team" (and every handoff in `docs/handoff-log.md`).
+1. Open the live URL → **Getting started** → pick **Personal details** → **Open example**. Each change card reads its text ("Dept ID" became "Department"); the panel under the stats lists field/button/table changes.
+2. **My pages** → open **Employee job record** → on Compare, choose `eval/photos/hcm-job-data__identical__after-photo_after.jpg` from the repo as the After: drag the corners if needed, **Straighten and use**, **Compare** → PASS with the photo setting.
+3. **Recordings** (link on Getting started) → **Try the example** → the first difference is at step 3.
+4. **How it works** → **How well it works** for the score and the two failure cases.
 
 ## Note on the browser console
 
-On free accounts, Netlify adds its own "Powered by Netlify" badge script to every page it hosts. The app's Content Security Policy blocks that script's inline code, so Chrome's console can show two or more Content Security Policy messages. They come from Netlify's injected badge script, not from the app: the app's own code logs no errors, and it makes no requests to other sites.
-
-## Demo script (3 minutes)
-
-See `docs/erp/demo-story.md`. Short version: Getting started → walkthrough on the Timesheet → explain the 2 changes and decide → Save result → refresh (still there) → DevTools IndexedDB and Network (quiet) → Purchase order example: FAIL, "Add suggested ignore zone", PASS → How it works → Who built this.
+On free accounts, Netlify adds its own "Powered by Netlify" badge script to every page it hosts. The app's Content Security Policy blocks that script's inline code, so Chrome's console can show Content Security Policy messages from Netlify's injected script, not from the app.

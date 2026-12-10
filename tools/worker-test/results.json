@@ -1,14 +1,14 @@
 {
-  "date": "2026-11-22T15:40:44.445Z",
-  "chrome": "153.0.8010.12",
+  "date": "2026-12-08T11:20:35.884Z",
+  "chrome": "158.0.8127.88",
   "realCVFilesPresent": true,
   "csp": {
     "netlify": {
-      "pageCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
-      "workerCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "pageCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "workerCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       "ready": {
         "ok": true,
-        "pageMs": 448,
+        "pageMs": 527,
         "readyStyle": "promise"
       },
       "compare": {
@@ -19,12 +19,12 @@
       "pageErrors": []
     },
     "no-unsafe-eval": {
-      "pageCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
-      "workerCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "pageCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "workerCsp": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       "ready": {
         "ok": false,
         "error": "OpenCV failed to load (opencv.js): Could not load vendor/opencv/4.13.0/opencv.js: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self' 'wasm-unsafe-eval'\".\n",
-        "pageMs": 197
+        "pageMs": 266
       },
       "compare": null,
       "cspConsole": [
@@ -33,11 +33,11 @@
       "pageErrors": []
     },
     "no-wasm-unsafe-eval": {
-      "pageCsp": "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
-      "workerCsp": "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "pageCsp": "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "workerCsp": "default-src 'self'; script-src 'self' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       "ready": {
         "ok": true,
-        "pageMs": 418,
+        "pageMs": 560,
         "readyStyle": "promise"
       },
       "compare": {
@@ -48,12 +48,12 @@
       "pageErrors": []
     },
     "no-eval": {
-      "pageCsp": "default-src 'self'; script-src 'self' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
-      "workerCsp": "default-src 'self'; script-src 'self' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "pageCsp": "default-src 'self'; script-src 'self' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+      "workerCsp": "default-src 'self'; script-src 'self' ; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
       "ready": {
         "ok": false,
         "error": "OpenCV failed to load (opencv.js): Could not load vendor/opencv/4.13.0/opencv.js: Evaluating a string as JavaScript violates the following Content Security Policy directive because 'unsafe-eval' is not an allowed source of script: script-src 'self'\".\n",
-        "pageMs": 192
+        "pageMs": 215
       },
       "compare": null,
       "cspConsole": [
@@ -63,28 +63,28 @@
     }
   },
   "stub": {
-    "server": "serve_test on http://127.0.0.1:8102 stub=always CSP=default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "server": "serve_test on http://127.0.0.1:8102 stub=always CSP=default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
     "ready": [
       {
         "ok": true,
-        "pageMs": 483,
-        "workerMs": 477,
-        "importMs": 292,
-        "initMs": 180
+        "pageMs": 520,
+        "workerMs": 512,
+        "importMs": 294,
+        "initMs": 211
       },
       {
         "ok": true,
-        "pageMs": 408,
-        "workerMs": 403,
-        "importMs": 213,
-        "initMs": 186
+        "pageMs": 429,
+        "workerMs": 422,
+        "importMs": 222,
+        "initMs": 192
       },
       {
         "ok": true,
-        "pageMs": 438,
-        "workerMs": 430,
-        "importMs": 215,
-        "initMs": 212
+        "pageMs": 482,
+        "workerMs": 474,
+        "importMs": 241,
+        "initMs": 226
       }
     ],
     "readyInfo": {
@@ -100,8 +100,8 @@
         "OpenCV modules:"
       ],
       "readyStyle": "promise",
-      "importMs": 215,
-      "initMs": 212,
+      "importMs": 241,
+      "initMs": 226,
       "heapBytes": 134217728,
       "cloneIsDeep": true,
       "stubs": [
@@ -110,8 +110,8 @@
         "heatmap",
         "pipeline"
       ],
-      "workerMs": 430,
-      "clientMs": 438
+      "workerMs": 474,
+      "clientMs": 482
     },
     "readyStatuses": [
       "loading:Loading OpenCV…",
@@ -119,9 +119,9 @@
     ],
     "roundTrip": [
       {
-        "ms": 54,
-        "workerMs": 53,
-        "pipelineMs": 52,
+        "ms": 62,
+        "workerMs": 61,
+        "pipelineMs": 60,
         "steps": [
           "Received",
           "Aligning",
@@ -188,9 +188,9 @@
         "stub": true
       },
       {
-        "ms": 26,
-        "workerMs": 25,
-        "pipelineMs": 25,
+        "ms": 30,
+        "workerMs": 29,
+        "pipelineMs": 29,
         "steps": [
           "Received",
           "Aligning",
@@ -257,9 +257,9 @@
         "stub": true
       },
       {
-        "ms": 26,
-        "workerMs": 25,
-        "pipelineMs": 25,
+        "ms": 40,
+        "workerMs": 37,
+        "pipelineMs": 37,
         "steps": [
           "Received",
           "Aligning",
@@ -336,12 +336,12 @@
       "changedPct": 0
     },
     "responsive": {
-      "compareMs": 3036,
-      "workerMs": 3035,
+      "compareMs": 3060,
+      "workerMs": 3059,
       "rafTicks": 182,
-      "fps": 59.9,
-      "maxFrameGapMs": 17,
-      "maxTimeoutLagMs": 16,
+      "fps": 59.5,
+      "maxFrameGapMs": 33,
+      "maxTimeoutLagMs": 5,
       "longTasksMs": []
     },
     "jobError": {
@@ -461,69 +461,69 @@
       "r1": "rejected",
       "message": "Timed out, restarted",
       "expected": "Timed out, restarted",
-      "rejectMs": 2015,
-      "respawnMs": 2456,
+      "rejectMs": 2026,
+      "respawnMs": 2506,
       "queuedJobAfterRestart": "FAIL",
       "readyAgain": true,
-      "firstWorkerMs": 435,
+      "firstWorkerMs": 514,
       "statuses": [
         {
-          "t": 7531,
+          "t": 8350,
           "state": "working",
           "label": "Working…"
         },
         {
-          "t": 7545,
+          "t": 8368,
           "state": "working",
           "label": "Working… (Received)"
         },
         {
-          "t": 9531,
+          "t": 10351,
           "state": "error",
           "label": "Timed out, restarted"
         },
         {
-          "t": 9531,
+          "t": 10351,
           "state": "loading",
           "label": "Loading OpenCV…"
         },
         {
-          "t": 9972,
+          "t": 10832,
           "state": "ready",
           "label": "Ready"
         },
         {
-          "t": 9972,
+          "t": 10832,
           "state": "working",
           "label": "Working…"
         },
         {
-          "t": 9977,
+          "t": 10843,
           "state": "working",
           "label": "Working… (Received)"
         },
         {
-          "t": 9977,
+          "t": 10843,
           "state": "working",
           "label": "Working… (Aligning)"
         },
         {
-          "t": 9988,
+          "t": 10858,
           "state": "working",
           "label": "Working… (Diffing)"
         },
         {
-          "t": 9995,
+          "t": 10867,
           "state": "working",
           "label": "Working… (Finding regions)"
         },
         {
-          "t": 10032,
+          "t": 10917,
           "state": "working",
           "label": "Working… (Packing)"
         },
         {
-          "t": 10032,
+          "t": 10917,
           "state": "ready",
           "label": "Ready"
         }
@@ -533,76 +533,76 @@
       "r1": "rejected",
       "message": "Timed out, restarted",
       "expected": "Timed out, restarted",
-      "rejectMs": 30019,
-      "respawnMs": 30469,
+      "rejectMs": 30038,
+      "respawnMs": 30594,
       "queuedJobAfterRestart": "FAIL",
       "readyAgain": true,
-      "firstWorkerMs": 410,
+      "firstWorkerMs": 558,
       "statuses": [
         {
-          "t": 10473,
+          "t": 11557,
           "state": "working",
           "label": "Working…"
         },
         {
-          "t": 10489,
+          "t": 11607,
           "state": "working",
           "label": "Working… (Received)"
         },
         {
-          "t": 40474,
+          "t": 41560,
           "state": "error",
           "label": "Timed out, restarted"
         },
         {
-          "t": 40474,
+          "t": 41560,
           "state": "loading",
           "label": "Loading OpenCV…"
         },
         {
-          "t": 40925,
+          "t": 42116,
           "state": "ready",
           "label": "Ready"
         },
         {
-          "t": 40925,
+          "t": 42116,
           "state": "working",
           "label": "Working…"
         },
         {
-          "t": 40931,
+          "t": 42116,
           "state": "working",
           "label": "Working… (Received)"
         },
         {
-          "t": 40931,
+          "t": 42117,
           "state": "working",
           "label": "Working… (Aligning)"
         },
         {
-          "t": 40938,
+          "t": 42132,
           "state": "working",
           "label": "Working… (Diffing)"
         },
         {
-          "t": 40942,
+          "t": 42137,
           "state": "working",
           "label": "Working… (Finding regions)"
         },
         {
-          "t": 40967,
+          "t": 42180,
           "state": "working",
           "label": "Working… (Packing)"
         },
         {
-          "t": 40968,
+          "t": 42180,
           "state": "ready",
           "label": "Ready"
         }
       ]
     },
     "manualRestart": {
-      "ms": 444
+      "ms": 486
     },
     "heapDuringRestart": {
       "bytes": 134217728,
@@ -612,28 +612,28 @@
     "consoleErrors": []
   },
   "real": {
-    "server": "serve_test on http://127.0.0.1:8102 stub=never CSP=default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
+    "server": "serve_test on http://127.0.0.1:8102 stub=never CSP=default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self'; img-src 'self' blob: data:; connect-src 'self'; media-src 'self' blob:; style-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
     "ready": [
       {
         "ok": true,
-        "pageMs": 448,
-        "workerMs": 442,
-        "importMs": 214,
-        "initMs": 222
+        "pageMs": 417,
+        "workerMs": 409,
+        "importMs": 208,
+        "initMs": 196
       },
       {
         "ok": true,
-        "pageMs": 435,
-        "workerMs": 429,
-        "importMs": 228,
-        "initMs": 187
+        "pageMs": 418,
+        "workerMs": 409,
+        "importMs": 226,
+        "initMs": 171
       },
       {
         "ok": true,
-        "pageMs": 414,
-        "workerMs": 406,
-        "importMs": 222,
-        "initMs": 178
+        "pageMs": 426,
+        "workerMs": 417,
+        "importMs": 206,
+        "initMs": 207
       }
     ],
     "readyInfo": {
@@ -649,13 +649,13 @@
         "OpenCV modules:"
       ],
       "readyStyle": "promise",
-      "importMs": 222,
-      "initMs": 178,
+      "importMs": 206,
+      "initMs": 207,
       "heapBytes": 134217728,
       "cloneIsDeep": true,
       "stubs": null,
-      "workerMs": 406,
-      "clientMs": 414
+      "workerMs": 417,
+      "clientMs": 425
     },
     "readyStatuses": [
       "loading:Loading OpenCV…",
@@ -663,9 +663,9 @@
     ],
     "roundTrip": [
       {
-        "ms": 377,
-        "workerMs": 376,
-        "pipelineMs": 374.9,
+        "ms": 580,
+        "workerMs": 577,
+        "pipelineMs": 576.4,
         "steps": [
           "Received",
           "load",
@@ -675,6 +675,8 @@
           "threshold",
           "regions",
           "ssim",
+          "crops",
+          "elements",
           "images",
           "Packing"
         ],
@@ -745,9 +747,9 @@
         "stub": false
       },
       {
-        "ms": 206,
-        "workerMs": 206,
-        "pipelineMs": 205.7,
+        "ms": 432,
+        "workerMs": 428,
+        "pipelineMs": 427.6,
         "steps": [
           "Received",
           "load",
@@ -757,6 +759,8 @@
           "threshold",
           "regions",
           "ssim",
+          "crops",
+          "elements",
           "images",
           "Packing"
         ],
@@ -827,9 +831,9 @@
         "stub": false
       },
       {
-        "ms": 207,
-        "workerMs": 204,
-        "pipelineMs": 204.2,
+        "ms": 428,
+        "workerMs": 425,
+        "pipelineMs": 424.4,
         "steps": [
           "Received",
           "load",
@@ -839,6 +843,8 @@
           "threshold",
           "regions",
           "ssim",
+          "crops",
+          "elements",
           "images",
           "Packing"
         ],
@@ -920,10 +926,10 @@
     },
     "realResponsive": {
       "runs": 5,
-      "totalMs": 1145,
-      "workerMs": 1065,
-      "rafTicks": 68,
-      "fps": 59.4,
+      "totalMs": 2386,
+      "workerMs": 2295,
+      "rafTicks": 143,
+      "fps": 59.9,
       "maxFrameGapMs": 17,
       "longTasksMs": []
     },
@@ -1005,7 +1011,7 @@
       ]
     },
     "manualRestart": {
-      "ms": 502
+      "ms": 430
     },
     "heapDuringRestart": {
       "bytes": 134217728,

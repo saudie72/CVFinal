@@ -10,6 +10,8 @@ import { initZones } from './zones-ui.js';
 import { buildReport, runsToCsv, evidencePng, printReport } from './report.js';
 import { classify } from './hints.js';
 import { position, shape, areaName } from './plain.js';
+import { readTexts, renderElements, warmUpReader } from './extras.js';
+import { isPhoto, photoToScreenshot, PHOTO_SETTINGS } from './photo-ui.js';
 
 const DEFAULTS = { T: 25, minArea: 64, kernel: 5, thresholdPct: 0.1, alignment: 'auto' };
 const ROUTES = ['start', 'library', 'compare', 'result', 'history', 'settings'];
@@ -88,6 +90,13 @@ function onEngineStatus(s) {
   else if (s.state === 'ready') {
     S.engineReady = true; S.everReady = true;
     if (!S.working) pillReady();
+    // OCR (text reading) loads in its own worker shortly after OpenCV, so its self-hosted files are in
+    // the cache before the first result and the Network tab stays quiet from then on.
+    if (!S.readerWarm) {
+      S.readerWarm = true;
+      const idle = (fn) => (typeof requestIdleCallback === 'function' ? requestIdleCallback(fn, { timeout: 8000 }) : setTimeout(fn, 0));
+      setTimeout(() => idle(() => { if (!S.working) warmUpReader(); else setTimeout(() => warmUpReader(), 4000); }), 1500);
+    }
     if (!S.engineSeen) { S.engineSeen = true; if (S.dbOK) settingsDb.set('engineSeen', true).catch(() => {}); }
   } else if (s.state === 'error') {
     if (!S.everReady) { S.engineReady = false; setPill('error', copy.pill.error); showError('error-opencv'); }
@@ -312,9 +321,12 @@ async function createPage(e) {
   if (dupe) { S.dupePage = dupe; return pageNameError(copy.duplicate(name), true); }
   if (!newPageFile) return pageNameError('Choose a Before screenshot (PNG) first.', false);
   try {
-    checkPng(newPageFile);
-    const base = await decode(newPageFile);
-    const rec = { name, module: $('page-module').value, notes: '', baseline: newPageFile, width: base.width, height: base.height, thresholdPct: S.settings.thresholdPct };
+    const ph = await fromPhoto(newPageFile, null, $('btn-new-page'));
+    if (!ph) return;
+    checkPng(ph.blob);
+    const base = await decode(ph.blob);
+    const rec = { name, module: $('page-module').value, notes: '', baseline: ph.blob, width: base.width, height: base.height, thresholdPct: S.settings.thresholdPct };
+    if (ph.photo) rec.fromPhoto = true;
     if (ps && ps !== '__other') rec.psPage = ps;
     rec.id = await pagesDb.put(rec);
     showNewPageForm(false);
@@ -501,11 +513,16 @@ function suggestedZones() {
 
 // ============================== compare screen ==============================
 function setCandidateNone() {
-  closeBmp(S.cand); S.cand = null;
+  closeBmp(S.cand); S.cand = null; S.candPhoto = false;
+  const pn = document.getElementById('candidate-photo-note'); if (pn) pn.hidden = true;
   if (S.candUrl) { URL.revokeObjectURL(S.candUrl); S.candUrl = null; }
   $('candidate-thumb').hidden = true; $('candidate-thumb').removeAttribute('src');
 }
 async function applyCandidate(blob, announceIt) {
+  const ph = await fromPhoto(blob, S.base ? { w: S.base.width, h: S.base.height } : null, $('candidate-drop'));
+  if (!ph) return;                       // photo dialog cancelled
+  blob = ph.blob; S.candPhoto = ph.photo;
+  $('candidate-photo-note').hidden = !ph.photo;
   checkPng(blob);
   const c = await decode(blob);
   if (S.candUrl) URL.revokeObjectURL(S.candUrl);
@@ -544,7 +561,22 @@ function updateCompareControls() {
 
 const STEP_IDX = { Received: 1, load: 1, align: 2, diff: 2, mask: 2, threshold: 3, regions: 3, ssim: 4, images: 4, Packing: 4 };
 function compareSettingsForRun() {
-  return { T: S.settings.T, minArea: S.settings.minArea, kernel: S.settings.kernel, thresholdPct: pageThreshold(), align: S.settings.alignment !== 'off' };
+  const s = { T: S.settings.T, minArea: S.settings.minArea, kernel: S.settings.kernel, thresholdPct: pageThreshold(), align: S.settings.alignment !== 'off' };
+  // A phone photo (either side) is never pixel-exact: compare it with the less sensitive photo setting.
+  if (photoMode()) Object.assign(s, PHOTO_SETTINGS, { T: Math.max(s.T, PHOTO_SETTINGS.T), minArea: Math.max(s.minArea, PHOTO_SETTINGS.minArea) });
+  return s;
+}
+function photoMode() { return !!((S.page && S.page.fromPhoto) || S.candPhoto); }
+S.photoModeOf = photoMode;
+// A phone photo becomes a straight PNG screenshot through the corner dialog; a PNG passes through.
+async function fromPhoto(file, target, opener) {
+  if (!isPhoto(file)) return { blob: file, photo: false };
+  if (!S.engineReady) await insp.ready;
+  if (file.type && !file.type.startsWith('image/')) throw new UserError(copy.errors.notPng);
+  let r;
+  try { r = await photoToScreenshot(insp, file, { target, opener }); }
+  catch (e) { console.error(e); throw new UserError(/decode|source image|InvalidState/i.test(String(e && (e.message || e.name))) ? copy.errors.undecodable : `The photo could not be straightened: ${e && e.message || e}`); }
+  return r ? { blob: r.blob, photo: true, method: r.method } : null;
 }
 async function doCompare() {
   if (S.working) return;
@@ -602,6 +634,7 @@ async function showResult(res, zs) {
     regions: res.regions.map((r, i) => ({ ...r, id: i + 1, decision: null, note: '', hintId: hints[i] })),
     zones: zs, status: res.status, changedPct: res.changedPct, ssim: res.ssim, alignment: res.alignment,
     settings: res.settings, ms: res.ms, ignoredPct: res.ignoredPct ?? zonesUI.coverage(),
+    crops: res.crops || null, elements: res.elements || null, photo: photoMode(),
   };
   S.result = m; S.runId = null; S.evidence = null; S.runNote = ''; S.reviewMs = null; S.zoneAdded = null;
   S.signOff = { signedOff: false, reviewer: '', signedOffAt: null, baselinePromoted: false };
@@ -625,6 +658,8 @@ function renderResultAll() {
   setOverlay($('overlay-slider').value);
   renderStats();
   renderRegionList();
+  renderElements(m);
+  if (m.crops) readTexts(m, m.crops, [...$('region-list').querySelectorAll('li.region')]);
   updateActions();
 }
 function alignInfo(al) {
@@ -1230,6 +1265,7 @@ function bindEvents() {
   bindDrop($('candidate-drop'), (f) => setCandidateFromFile(f));
   bindDrop(document.querySelector('#new-page-form .drop'), (f) => { newPageFile = f; document.querySelector('#new-page-form .drop .hint').textContent = `Chosen: ${f.name}`; fillNameFromFile(f); });
   $('candidate-file').addEventListener('change', (e) => { if (e.target.files[0]) setCandidateFromFile(e.target.files[0]); e.target.value = ''; });
+  $('candidate-camera').addEventListener('change', (e) => { if (e.target.files[0]) setCandidateFromFile(e.target.files[0]); e.target.value = ''; });
   document.addEventListener('paste', (e) => {
     if (S.screen !== 'compare' || S.working || !S.page) return;
     const item = [...(e.clipboardData ? e.clipboardData.items : [])].find((i) => i.type.startsWith('image/'));
@@ -1240,10 +1276,13 @@ function bindEvents() {
   $('replace-file').addEventListener('change', async (e) => {
     const f = e.target.files[0]; e.target.value = ''; if (!f || !S.page) return;
     try {
-      checkPng(f); const c = copy.confirm.promote;
+      const c = copy.confirm.promote;
       if (!(await confirmDialog({ title: c.title, body: c.body(S.page.name), ok: c.ok }, $('btn-replace-baseline')))) return;
-      const base = await decode(f);
-      const rec = { ...S.page, baseline: f, width: base.width, height: base.height };
+      const ph = await fromPhoto(f, null, $('btn-replace-baseline'));
+      if (!ph) return;
+      checkPng(ph.blob);
+      const base = await decode(ph.blob);
+      const rec = { ...S.page, baseline: ph.blob, width: base.width, height: base.height, fromPhoto: ph.photo || undefined };
       if (S.dbOK && rec.id != null) await pagesDb.put(rec);
       S.page = rec; S.base = base; S.tip = true; S.result = null;
       zonesUI.load(rec, base, zonesUI.zones); renderCompare();
