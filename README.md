@@ -51,7 +51,7 @@ Full write-up with the confusion table and two failure cases: [How it works → 
 
 | Measure | Result |
 |---|---|
-| Right PASS/FAIL on 50 screenshot pairs (5 Demo ERP pages × 10 scripted changes) | **80%** (100% on 40 ordinary changes, 0% on 10 deliberately tiny ones) |
+| Right PASS/FAIL on 50 screenshot pairs (5 Demo ERP pages × 10 scripted changes) | **80%** (100% on the 40 ordinary pairs: 10 unchanged pages and 30 real changes; 0% on the 10 deliberately tiny changes) |
 | False alarms on unchanged / scrolled pages | 0 of 10 |
 | Planted change outlined | 30 of 40 |
 | OCR read the changed words | 19 of 20 |
